@@ -242,6 +242,15 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
+    .continent-head.has-note { align-items: center; }
+    .continent-note {
+      margin: 2px 0 0;
+      color: #8ea0b3;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
     .trip-head.soon-trip { border-color: rgba(20, 184, 166, 0.4); }
     .trip-head img {
       display: block;
@@ -395,9 +404,9 @@
     const SOON = new Set(["RUS"]);
     const NEXT = new Set([
       // Wishlist by continent. Do not treat these as visited or as visiting soon.
-      "ZAF","KEN","MUS","TUN","ZMB","ZWE","TZA","NAM","ETH",
-      "CHN","TWN","IND","BGD","LKA","NPL","BTN","MMR","BRN","TKM","KAZ","UZB","KGZ","TJK","ARE","OMN","BHR","QAT","KWT","JOR",
-      "LVA","LTU","EST","MDA","CYP","MLT",
+      "ZAF","KEN","MUS","TUN","ZMB","ZWE","TZA","NAM","ETH","MDG","MOZ","DZA",
+      "CHN","TWN","IND","BGD","LKA","NPL","BTN","MMR","BRN","TKM","KAZ","UZB","KGZ","TJK","ARE","OMN","BHR","QAT","KWT","JOR","MNG",
+      "LVA","LTU","EST","MDA","CYP","MLT","BLR",
       "CRI","HND","NIC","BLZ","ABW","BES","VIR","VGB","SXM","ATG","KNA","DMA",
       "VEN",
       "AUS","NZL","PNG"
@@ -511,9 +520,9 @@
       { id: "nov26", title: "Luxembourg, the Caucasus & Israel", kicker: "Nov–Dec 2026", photo: "luxembourg", alt: "The Grund district of Luxembourg City", codes: ["LUX","ARM","GEO","AZE","ISR"] },
       { id: "next", title: "Moscow", kicker: "Dec 2026", photo: "moscow", alt: "St. Basil's Cathedral on Red Square, Moscow", codes: ["RUS"] },
       // Wishlist grouped by continent. Antarctica (ATA) is not in countries.js.
-      { id: "bucket-africa", title: "Africa", kicker: "Want to visit", photo: "med", alt: "Jemaa el-Fnaa square in Marrakesh", codes: ["ZAF","KEN","MUS","TUN","ZMB","ZWE","TZA","NAM","ETH"] },
-      { id: "bucket-asia", title: "Asia", kicker: "Want to visit", photo: "east-asia", alt: "Seoul skyline at night", codes: ["CHN","TWN","IND","BGD","LKA","NPL","BTN","MMR","BRN","TKM","KAZ","UZB","KGZ","TJK","ARE","OMN","BHR","QAT","KWT","JOR"] },
-      { id: "bucket-europe", title: "Europe", kicker: "Want to visit", photo: "europe", alt: "Geirangerfjord in Norway", codes: ["LVA","LTU","EST","MDA","CYP","MLT"] },
+      { id: "bucket-africa", title: "Africa", kicker: "Want to visit", photo: "med", alt: "Jemaa el-Fnaa square in Marrakesh", codes: ["ZAF","KEN","MUS","TUN","ZMB","ZWE","TZA","NAM","ETH","MDG","MOZ","DZA"] },
+      { id: "bucket-asia", title: "Asia", kicker: "Want to visit", photo: "east-asia", alt: "Seoul skyline at night", note: "Also Borneo", codes: ["CHN","TWN","IND","BGD","LKA","NPL","BTN","MMR","BRN","TKM","KAZ","UZB","KGZ","TJK","ARE","OMN","BHR","QAT","KWT","JOR","MNG"] },
+      { id: "bucket-europe", title: "Europe", kicker: "Want to visit", photo: "europe", alt: "Geirangerfjord in Norway", codes: ["LVA","LTU","EST","MDA","CYP","MLT","BLR"] },
       { id: "bucket-north-america", title: "North America", kicker: "Want to visit", photo: "caribbean", alt: "Beach on the coast of Barbados", codes: ["CRI","HND","NIC","BLZ","ABW","BES","VIR","VGB","SXM","ATG","KNA","DMA"] },
       { id: "bucket-south-america", title: "South America", kicker: "Want to visit", photo: "americas", alt: "Machu Picchu in the Andes, Peru", codes: ["VEN"] },
       { id: "bucket-oceania", title: "Oceania", kicker: "Want to visit", photo: "oceania", alt: "Sydney Opera House on the harbour", codes: ["AUS","NZL","PNG"] }
@@ -663,8 +672,9 @@
 
         const head = document.createElement("div");
         if (trip.id.startsWith("bucket-")) {
-          head.className = "continent-head";
-          head.innerHTML = `<strong>${esc(trip.title)}</strong><span>${esc(trip.kicker)}</span>`;
+          head.className = "continent-head" + (trip.note ? " has-note" : "");
+          const note = trip.note ? `<p class="continent-note">${esc(trip.note)}</p>` : "";
+          head.innerHTML = `<div><strong>${esc(trip.title)}</strong>${note}</div><span>${esc(trip.kicker)}</span>`;
         } else {
           head.className = "trip-head" + (trip.id === "next" ? " soon-trip" : "");
           head.innerHTML = `${imgTag({ src: `photos/${trip.photo}.webp`, alt: trip.alt }, "", firstImage, 78)}<div class="lbl"><strong>${esc(trip.title)}</strong><span>${esc(trip.kicker)}</span></div>`;
