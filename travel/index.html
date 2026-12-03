@@ -359,7 +359,7 @@
     <aside class="panel">
       <div>
         <h1>Countries I've been to</h1>
-        <p class="lede">Argentine data engineer, digital nomad since 2020. List is oldest → newest. Latest stop: the Philippines, October 2026.</p>
+        <p class="lede">Argentine data engineer, digital nomad since 2020. List is oldest → newest. Latest stop: Israel, November–December 2026.</p>
       </div>
       <div class="stats">
         <div><b id="visited-count">0</b><span>visited</span></div>
@@ -390,13 +390,13 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="countries.js"></script>
   <script>
-    // Insertion order is chronological (oldest → newest). 2026 SEA is last among visited.
-    const VISITED = new Set(["ARG","CAN","GTM","PAN","COL","ECU","PER","BOL","BRA","PRY","URY","CHL","DOM","BRB","CUB","CUW","ISL","NOR","FIN","DNK","SWE","ENG","NLD","BEL","DEU","POL","FRA","CHE","AUT","HUN","SVK","SVN","ESP","PRT","ITA","CZE","ROU","SRB","ALB","GRC","BIH","HRV","MNE","MKD","KOS","BGR","KOR","JPN","MYS","TUR","EGY","MAR","SGP","BHS","PRI","SLV","MEX","USA","VNM","KHM","LAO","THA","IDN","PHL","LUX","ARM","GEO"]);
-    const SOON = new Set(["AZE","ISR","JOR"]);
+    // Insertion order is chronological (oldest → newest). Israel is last among visited.
+    const VISITED = new Set(["ARG","CAN","GTM","PAN","COL","ECU","PER","BOL","BRA","PRY","URY","CHL","DOM","BRB","CUB","CUW","ISL","NOR","FIN","DNK","SWE","ENG","NLD","BEL","DEU","POL","FRA","CHE","AUT","HUN","SVK","SVN","ESP","PRT","ITA","CZE","ROU","SRB","ALB","GRC","BIH","HRV","MNE","MKD","KOS","BGR","KOR","JPN","MYS","TUR","EGY","MAR","SGP","BHS","PRI","SLV","MEX","USA","VNM","KHM","LAO","THA","IDN","PHL","LUX","ARM","GEO","AZE","ISR"]);
+    const SOON = new Set(["RUS"]);
     const NEXT = new Set([
       // Wishlist by continent. Do not treat these as visited or as visiting soon.
       "ZAF","KEN","MUS","TUN","ZMB","ZWE","TZA","NAM","ETH",
-      "CHN","TWN","IND","BGD","LKA","NPL","BTN","MMR","BRN","TKM","KAZ","UZB","KGZ","TJK","ARE","OMN","BHR","QAT","KWT",
+      "CHN","TWN","IND","BGD","LKA","NPL","BTN","MMR","BRN","TKM","KAZ","UZB","KGZ","TJK","ARE","OMN","BHR","QAT","KWT","JOR",
       "LVA","LTU","EST","MDA","CYP","MLT",
       "CRI","HND","NIC","BLZ","ABW","BES","VIR","VGB","SXM","ATG","KNA","DMA",
       "VEN",
@@ -421,8 +421,8 @@
       ARM: "Nov 2026",
       GEO: "Nov 2026",
       AZE: "Nov 2026",
-      ISR: "Nov 2026",
-      JOR: "Next"
+      ISR: "Nov–Dec 2026",
+      RUS: "Dec 2026"
     };
     const PHOTO = {
       ARG: [{ src: "photos/argentina.webp", alt: "Puerto Madero waterfront in Buenos Aires" }, { src: "photos/argentina-2.webp", alt: "Iguazú Falls on the Argentina side" }, { src: "photos/argentina-3.webp", alt: "Obelisco on Avenida 9 de Julio, Buenos Aires" }],
@@ -494,6 +494,7 @@
       GEO: [{ src: "photos/georgia.webp", alt: "Old town rooftops in Tbilisi, Georgia" }, { src: "photos/georgia-2.webp", alt: "Gergeti Trinity Church below Mount Kazbek, Georgia" }, { src: "photos/georgia-3.webp", alt: "Rock-hewn town of Uplistsikhe, Georgia" }],
       AZE: [{ src: "photos/azerbaijan.webp", alt: "Flame Towers on the Baku waterfront at night" }, { src: "photos/azerbaijan-2.webp", alt: "Petroglyphs at Gobustan, Azerbaijan" }, { src: "photos/azerbaijan-3.webp", alt: "Stained glass at the Khan's Palace in Sheki" }],
       ISR: [{ src: "photos/jerusalem.webp", alt: "Old City walls and the Tower of David in Jerusalem" }, { src: "photos/israel-2.webp", alt: "Tel Aviv beach and promenade" }, { src: "photos/israel-3.webp", alt: "Shore of the Dead Sea at Ein Bokek, Israel" }],
+      RUS: [{ src: "photos/moscow.webp", alt: "St. Basil's Cathedral on Red Square, Moscow" }],
       JOR: [{ src: "photos/petra.webp", alt: "The Treasury at Petra, Jordan" }, { src: "photos/jordan-2.webp", alt: "Red sandstone landscape of Wadi Rum, Jordan" }, { src: "photos/jordan-3.webp", alt: "Roman colonnade at Jerash, Jordan" }]
     };
     const TRIPS = [
@@ -507,11 +508,11 @@
       { id: "sgp", title: "Singapore", kicker: "Apr 2025", photo: "singapore", alt: "Helix Bridge and Marina Bay Sands in Singapore at night", codes: ["SGP"] },
       { id: "summer26", title: "Caribbean & North America", kicker: "Jul–Aug 2026", photo: "bahamas", alt: "Ocean Cay marine reserve in the Bahamas", codes: ["BHS","PRI","SLV","MEX","USA"] },
       { id: "sea26", title: "Southeast Asia", kicker: "Sep–Oct 2026", photo: "vietnam", alt: "Limestone karsts in Ha Long Bay, Vietnam", codes: ["VNM","KHM","LAO","THA","IDN","PHL"] },
-      { id: "nov26", title: "Luxembourg & the Caucasus", kicker: "Nov 2026", photo: "luxembourg", alt: "The Grund district of Luxembourg City", codes: ["LUX","ARM","GEO"] },
-      { id: "next", title: "Going next", kicker: "Visiting soon", photo: "jerusalem", alt: "Old City walls and the Tower of David in Jerusalem", codes: ["AZE","ISR","JOR"] },
+      { id: "nov26", title: "Luxembourg, the Caucasus & Israel", kicker: "Nov–Dec 2026", photo: "luxembourg", alt: "The Grund district of Luxembourg City", codes: ["LUX","ARM","GEO","AZE","ISR"] },
+      { id: "next", title: "Moscow", kicker: "Dec 2026", photo: "moscow", alt: "St. Basil's Cathedral on Red Square, Moscow", codes: ["RUS"] },
       // Wishlist grouped by continent. Antarctica (ATA) is not in countries.js.
       { id: "bucket-africa", title: "Africa", kicker: "Want to visit", photo: "med", alt: "Jemaa el-Fnaa square in Marrakesh", codes: ["ZAF","KEN","MUS","TUN","ZMB","ZWE","TZA","NAM","ETH"] },
-      { id: "bucket-asia", title: "Asia", kicker: "Want to visit", photo: "east-asia", alt: "Seoul skyline at night", codes: ["CHN","TWN","IND","BGD","LKA","NPL","BTN","MMR","BRN","TKM","KAZ","UZB","KGZ","TJK","ARE","OMN","BHR","QAT","KWT"] },
+      { id: "bucket-asia", title: "Asia", kicker: "Want to visit", photo: "east-asia", alt: "Seoul skyline at night", codes: ["CHN","TWN","IND","BGD","LKA","NPL","BTN","MMR","BRN","TKM","KAZ","UZB","KGZ","TJK","ARE","OMN","BHR","QAT","KWT","JOR"] },
       { id: "bucket-europe", title: "Europe", kicker: "Want to visit", photo: "europe", alt: "Geirangerfjord in Norway", codes: ["LVA","LTU","EST","MDA","CYP","MLT"] },
       { id: "bucket-north-america", title: "North America", kicker: "Want to visit", photo: "caribbean", alt: "Beach on the coast of Barbados", codes: ["CRI","HND","NIC","BLZ","ABW","BES","VIR","VGB","SXM","ATG","KNA","DMA"] },
       { id: "bucket-south-america", title: "South America", kicker: "Want to visit", photo: "americas", alt: "Machu Picchu in the Andes, Peru", codes: ["VEN"] },
