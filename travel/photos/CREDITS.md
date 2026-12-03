@@ -1947,3 +1947,12 @@ License names and authors come from Commons file metadata.
 - Credit: Roman Ruins of Jerash, Jordan
 - Source: https://commons.wikimedia.org/wiki/File%3ARoman_Ruins_of_Jerash%2C_Jordan_%284179239403%29.jpg
 - Bytes: 54808
+
+## moscow.webp
+- File: Saint Basil's Cathedral, Red Square, Moscow, Russia.jpg
+- Description: Saint Basil's Cathedral. Red Square in Moscow, Russia.
+- Author: Vyacheslav Argenberg
+- License: CC BY 4.0
+- Credit: Own work
+- Source: https://commons.wikimedia.org/wiki/File%3ASaint_Basil%27s_Cathedral%2C_Red_Square%2C_Moscow%2C_Russia.jpg
+- Bytes: 56980
