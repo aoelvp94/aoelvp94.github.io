@@ -6,6 +6,7 @@
 \makeatother
 
 \usepackage{needspace}
+\usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue]{hyperref}
 
 \hyphenpenalty=10000
@@ -111,9 +112,13 @@ Digital nomad for more than four years, used to remote teams and flexible across
 	\end{cvsubsection}
 \end{cvsection}
 
+% Tighter from here down so page one stays put.
+\def\beforesectionheaderspace{2pt}
+\setlist[itemize]{leftmargin=*, itemsep=1pt, topsep=2pt, parsep=0pt, partopsep=0pt}
 \begin{cvsection}{CERTIFICATIONS AND AWARDS}
 	\begin{cvsubsection}{}{}{}
 		\begin{itemize}
+			\item \textbf{\href{https://www.credly.com/earner/earned/share/19abac4e-4005-41fc-8299-ac4510481e5f}{Astronomer Certification: AI Orchestration Fundamentals}} (December 2026). \textcolor{red}{\textbf{\scriptsize NEW}}
 			\item \textbf{\href{https://www.astronomer.io/champions/}{Astronomer Champion}} (2026).
 			\item \textbf{Seventh-highest GPA, UTN FRT} (2017), 8.53/10.
 			\item \textbf{Apache Airflow Fundamentals} (March 2025) and \textbf{DAG Authoring} (August 2025), Astronomer Academy.
@@ -124,8 +129,6 @@ Digital nomad for more than four years, used to remote teams and flexible across
 \end{cvsection}
 
 \Needspace{8\baselineskip}
-% One more open-source line; only this section and the ones below it get tighter, so page one stays put.
-\def\beforesectionheaderspace{3.5pt}
 \begin{cvsection}{OPEN SOURCE}
 	\begin{cvsubsection}{}{}{}
 		\begin{itemize}
