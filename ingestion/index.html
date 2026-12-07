@@ -177,8 +177,7 @@
     <h2>Two systems where one would do</h2>
     <p>A common setup looks like this: Airflow orchestrates everything, and next to it runs a second platform whose only job is moving data from sources into the warehouse or lake. Airflow triggers a sync, waits for it, and then carries on with the rest of the pipeline.</p>
     <p>That works, but it means two systems. Two sets of upgrades, two security reviews, two places to look when something breaks at 3 a.m., and two line items on the infrastructure bill.</p>
-    <p>A separate platform is also a separate place where your credentials live. In November 2026, Airbyte <a href="https://airbyte.com/blog/what-happened-in-november">disclosed a security incident</a>: an attacker got into Airbyte Cloud and reached some customer connector credentials. Cloud was taken offline for about two days, and open-source users were later asked to upgrade and rotate credentials after <a href="https://airbyte.com/blog/advisory-for-open-source">tampered images</a> were published. Airbyte reported no evidence that synced data was taken, and they wrote about it in the open.</p>
-    <p>I'm not pointing at one vendor here. Any platform can have an incident like this. The point is architectural: a tool that stores credentials for every source you ingest is a valuable target, and when it goes down, your ingestion goes down with it. Running ingestion inside the orchestrator you already secure means one less system holding those keys.</p>
+    <p>A separate platform is also a separate place that holds credentials to every source you sync, and one more thing that can go down. Running ingestion inside the orchestrator you already secure means one less system holding those keys. Airbyte's <a href="https://airbyte.com/blog/what-happened-in-november">November 2026 incident</a> is a reminder of why that matters.</p>
     <p>Airflow can already launch pods and run Python. Extracting rows from Postgres and writing them to S3 is a workload it can run itself. That's the work I do: I move those connections into Airflow for you, so your team doesn't have to rewrite each one by hand.</p>
     <p class="muted">This is about simplifying the architecture. Airbyte solved a real problem. But if you already run Airflow, you may not need a second platform to solve it.</p>
   </div>
@@ -255,12 +254,11 @@
         <div><label for="c-runs">Syncs per connection per day</label><input id="c-runs" type="number" min="0" inputmode="numeric" value="24"></div>
         <div><label for="c-min">Average sync time today (minutes)</label><input id="c-min" type="number" min="0" step="0.5" inputmode="decimal" value="2"></div>
         <div><label for="c-cost">Monthly ingestion platform bill (USD)</label><input id="c-cost" type="number" min="0" inputmode="numeric" value="1000"></div>
-        <div><label for="c-price">Compute on AWS EKS</label><select id="c-price"><option value="0.096">On-demand (m5.large, $0.096/h)</option><option value="0.04">Spot (m5.large, about $0.04/h)</option></select></div>
       </div>
       <div class="out" aria-live="polite">
-        <p>About <strong id="o-saved">-</strong> fewer hours of sync time a month (<strong id="o-comp">-</strong> in compute), and <strong id="o-cost">-</strong> a month off the platform bill.</p>
+        <p>About <strong id="o-saved">-</strong> fewer hours of sync time a month, and <strong id="o-cost">-</strong> a month off the platform bill.</p>
       </div>
-      <p class="fine">Example values. Based on my local benchmark and us-east-1 prices from December 2026, assuming one node per running sync. Not a quote. It runs in your browser and sends nothing.</p>
+      <p class="fine">Example values. Based on my local benchmark, not a quote. It runs in your browser and sends nothing.</p>
     </div>
   </div>
 </section>
@@ -321,12 +319,10 @@
   function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
   function update() {
     var hours = num("c-conn") * num("c-runs") * 30 * num("c-min") / 60;
-    var lo = hours * (1 - 26 / 89), hi = hours * (1 - 8 / 57), rate = parseFloat(document.getElementById("c-price").value);
-    document.getElementById("o-saved").textContent = fmt(lo) + " to " + fmt(hi);
-    document.getElementById("o-comp").textContent = "$" + fmt(lo * rate) + " to $" + fmt(hi * rate);
+    document.getElementById("o-saved").textContent = fmt(hours * (1 - 26 / 89)) + " to " + fmt(hours * (1 - 8 / 57));
     document.getElementById("o-cost").textContent = "$" + fmt(num("c-cost"));
   }
-  ["c-conn", "c-runs", "c-min", "c-cost", "c-price"].forEach(function (id) { document.getElementById(id).addEventListener("input", update); });
+  ["c-conn", "c-runs", "c-min", "c-cost"].forEach(function (id) { document.getElementById(id).addEventListener("input", update); });
   update();
 })();
 </script>
