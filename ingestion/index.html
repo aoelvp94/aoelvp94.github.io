@@ -243,26 +243,23 @@
 <section id="costs">
   <div class="wrap">
     <h2>Where the savings come from</h2>
-    <p>I won't quote you a savings percentage before looking at your setup. What I can tell you is where the money and time go today, and which of those costs this removes.</p>
-    <p><strong>The platform bill.</strong> A separate ingestion platform is a cost you pay every month, whether it's a hosted subscription or infrastructure you run yourself. That line item goes away. Your orchestrator takes on the work instead, and the assessment sizes what that costs, so you compare real numbers.</p>
-    <p><strong>Cloud spend.</strong> Jobs that finish faster cost less to run, and fresh data reaches your reports sooner. In my local benchmark, the same full load ran in 26s instead of 1m29s, and the incremental in 8s instead of 57s.</p>
-    <p><strong>Your team's time.</strong> One platform to upgrade, secure and support instead of two. That means fewer vendor reviews, fewer upgrade projects, and one place to look when data is late.</p>
+    <p>I won't quote a savings percentage before seeing your setup. Here's where the savings come from.</p>
+    <p><strong>The platform bill.</strong> The subscription or infrastructure for a second platform goes away. Your orchestrator takes on the work, and the assessment sizes that cost.</p>
+    <p><strong>Cloud spend.</strong> Faster jobs cost less to run and get data to your reports sooner.</p>
+    <p><strong>Your team's time.</strong> One platform to upgrade, secure and support instead of two.</p>
 
     <div class="calc" id="calc">
       <h3 style="margin-top:0">Try it with your numbers</h3>
-      <p class="muted" style="font-size:15px">A rough simulation: it applies my local benchmark to your sync volume. It runs in your browser and nothing is sent anywhere.</p>
       <div class="fields">
         <div><label for="c-conn">Connections</label><input id="c-conn" type="number" min="0" inputmode="numeric" value="10"></div>
         <div><label for="c-runs">Syncs per connection per day</label><input id="c-runs" type="number" min="0" inputmode="numeric" value="24"></div>
-        <div><label for="c-min">Average sync duration today (minutes)</label><input id="c-min" type="number" min="0" step="0.5" inputmode="decimal" value="2"></div>
-        <div><label for="c-cost">Monthly cost of your ingestion platform (USD)</label><input id="c-cost" type="number" min="0" inputmode="numeric" value="0"></div>
+        <div><label for="c-min">Average sync time today (minutes)</label><input id="c-min" type="number" min="0" step="0.5" inputmode="decimal" value="2"></div>
+        <div><label for="c-cost">Monthly ingestion platform bill (USD)</label><input id="c-cost" type="number" min="0" inputmode="numeric" value="1000"></div>
       </div>
       <div class="out" aria-live="polite">
-        <p>Sync runtime today: <strong id="o-now">-</strong> hours a month.</p>
-        <p>If your syncs sped up like my benchmark did: <strong id="o-new">-</strong> hours a month, about <strong id="o-saved">-</strong> hours less.</p>
-        <p>Platform bill that goes away: <strong id="o-cost">-</strong> a month, before the extra capacity your orchestrator needs.</p>
+        <p>About <strong id="o-saved">-</strong> fewer hours of sync time a month, and <strong id="o-cost">-</strong> a month off the platform bill.</p>
       </div>
-      <p class="fine">The default values are an example, not a typical customer. The range uses my two local runs: the full load took 29% of Airbyte's time and the incremental 14%. Your sources, network and infrastructure will change that, which is why the assessment measures it on your own data.</p>
+      <p class="fine">Example values. Based on my local benchmark, not a quote. It runs in your browser and sends nothing.</p>
     </div>
   </div>
 </section>
@@ -319,18 +316,14 @@
 
 <script>
 (function () {
-  var ids = ["c-conn", "c-runs", "c-min", "c-cost"];
   var fmt = function (n) { return n.toLocaleString("en-US", { maximumFractionDigits: 0 }); };
   function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
   function update() {
     var hours = num("c-conn") * num("c-runs") * 30 * num("c-min") / 60;
-    var lo = hours * (8 / 57), hi = hours * (26 / 89);
-    document.getElementById("o-now").textContent = fmt(hours);
-    document.getElementById("o-new").textContent = fmt(lo) + " to " + fmt(hi);
-    document.getElementById("o-saved").textContent = fmt(hours - hi) + " to " + fmt(hours - lo);
+    document.getElementById("o-saved").textContent = fmt(hours * (1 - 26 / 89)) + " to " + fmt(hours * (1 - 8 / 57));
     document.getElementById("o-cost").textContent = "$" + fmt(num("c-cost"));
   }
-  ids.forEach(function (id) { document.getElementById(id).addEventListener("input", update); });
+  ["c-conn", "c-runs", "c-min", "c-cost"].forEach(function (id) { document.getElementById(id).addEventListener("input", update); });
   update();
 })();
 </script>
