@@ -181,6 +181,9 @@
       <li><strong>Turn Airbyte off.</strong> When everything matches, the second platform goes away.</li>
     </ol>
     <p class="note">Observability stays in place the whole time. For every stream you see rows, bytes, cursor and window in the Airflow UI, next to the rest of your pipelines.</p>
+    <h3>After the migration: agents that keep it current</h3>
+    <p>Moving ingestion into Airflow means your team now owns that code, including keeping it up to date. Security fixes, Airflow upgrades and library updates don't stop arriving, and code that falls behind becomes its own risk.</p>
+    <p>So the handover includes a set of AI agents with skills written for your pipelines: how your syncs are built, how to upgrade them, and how to check that each stream still produces the same output after a change. Your team uses them to apply updates as they come, instead of putting them off. They prepare the change and run the checks. Your engineers review it and decide what gets merged.</p>
   </div>
 </section>
 
@@ -239,7 +242,7 @@
         <dt>Who it's for</dt>
         <dd>Teams running Airbyte alongside Airflow who would rather maintain one platform than two.</dd>
         <dt>What you get</dt>
-        <dd>An assessment of your current setup and the potential savings, followed by a guided migration of a first set of tables. I do the work with your team, and you end up with code you own.</dd>
+        <dd>An assessment of your current setup and the potential savings, followed by a guided migration of a first set of tables. I do the work with your team, and you end up with code you own, plus the agents and skills to maintain and upgrade it.</dd>
         <dt>What I ask in return</dt>
         <dd>Honest feedback. I'm taking on a few teams early, and what works or doesn't for your setup shapes what I support next.</dd>
       </dl>
@@ -257,6 +260,8 @@
     <h2>FAQ</h2>
     <h3>Do I own the code?</h3>
     <p>Yes. The migration produces native Airflow tasks that live in your repository. Your team can read them, review them and change them like any other DAG.</p>
+    <h3>Who keeps the code up to date after the migration?</h3>
+    <p>Your team, with help. Along with the code, you get AI agents with skills for your setup that handle the routine part of upgrades and security updates and check the results stream by stream. Nothing is merged without your engineers reviewing it.</p>
     <h3>Can I migrate gradually?</h3>
     <p>Yes, that's the default. Airbyte keeps running while we move one table or connection at a time, and nothing is cut over until its output matches.</p>
     <h3>What if a connector isn't supported yet?</h3>
