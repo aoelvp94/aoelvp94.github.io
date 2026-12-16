@@ -368,7 +368,7 @@
     <aside class="panel">
       <div>
         <h1>Countries I've been to</h1>
-        <p class="lede">Argentine data engineer, digital nomad since 2020. List is oldest → newest. Latest stop: Israel, November–December 2026.</p>
+        <p class="lede">Argentine data engineer, digital nomad since 2020. List is oldest → newest. Latest stop: Russia, December 2026.</p>
       </div>
       <div class="stats">
         <div><b id="visited-count">0</b><span>visited</span></div>
@@ -399,9 +399,9 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="countries.js"></script>
   <script>
-    // Insertion order is chronological (oldest → newest). Israel is last among visited.
-    const VISITED = new Set(["ARG","CAN","GTM","PAN","COL","ECU","PER","BOL","BRA","PRY","URY","CHL","DOM","BRB","CUB","CUW","ISL","NOR","FIN","DNK","SWE","ENG","NLD","BEL","DEU","POL","FRA","CHE","AUT","HUN","SVK","SVN","ESP","PRT","ITA","CZE","ROU","SRB","ALB","GRC","BIH","HRV","MNE","MKD","KOS","BGR","KOR","JPN","MYS","TUR","EGY","MAR","SGP","BHS","PRI","SLV","MEX","USA","VNM","KHM","LAO","THA","IDN","PHL","LUX","ARM","GEO","AZE","ISR"]);
-    const SOON = new Set(["RUS"]);
+    // Insertion order is chronological (oldest → newest). Russia is last among visited.
+    const VISITED = new Set(["ARG","CAN","GTM","PAN","COL","ECU","PER","BOL","BRA","PRY","URY","CHL","DOM","BRB","CUB","CUW","ISL","NOR","FIN","DNK","SWE","ENG","NLD","BEL","DEU","POL","FRA","CHE","AUT","HUN","SVK","SVN","ESP","PRT","ITA","CZE","ROU","SRB","ALB","GRC","BIH","HRV","MNE","MKD","KOS","BGR","KOR","JPN","MYS","TUR","EGY","MAR","SGP","BHS","PRI","SLV","MEX","USA","VNM","KHM","LAO","THA","IDN","PHL","LUX","ARM","GEO","AZE","ISR","RUS"]);
+    const SOON = new Set([]);
     const NEXT = new Set([
       // Wishlist by continent. Do not treat these as visited or as visiting soon.
       "ZAF","KEN","MUS","TUN","ZMB","ZWE","TZA","NAM","ETH","MDG","MOZ","DZA",
@@ -518,7 +518,7 @@
       { id: "summer26", title: "Caribbean & North America", kicker: "Jul–Aug 2026", photo: "bahamas", alt: "Ocean Cay marine reserve in the Bahamas", codes: ["BHS","PRI","SLV","MEX","USA"] },
       { id: "sea26", title: "Southeast Asia", kicker: "Sep–Oct 2026", photo: "vietnam", alt: "Limestone karsts in Ha Long Bay, Vietnam", codes: ["VNM","KHM","LAO","THA","IDN","PHL"] },
       { id: "nov26", title: "Luxembourg, the Caucasus & Israel", kicker: "Nov–Dec 2026", photo: "luxembourg", alt: "The Grund district of Luxembourg City", codes: ["LUX","ARM","GEO","AZE","ISR"] },
-      { id: "next", title: "Moscow", kicker: "Dec 2026", photo: "moscow", alt: "St. Basil's Cathedral on Red Square, Moscow", codes: ["RUS"] },
+      { id: "dec26", title: "Moscow", kicker: "Dec 2026", photo: "moscow", alt: "St. Basil's Cathedral on Red Square, Moscow", codes: ["RUS"] },
       // Wishlist grouped by continent. Antarctica (ATA) is not in countries.js.
       { id: "bucket-africa", title: "Africa", kicker: "Want to visit", photo: "med", alt: "Jemaa el-Fnaa square in Marrakesh", codes: ["ZAF","KEN","MUS","TUN","ZMB","ZWE","TZA","NAM","ETH","MDG","MOZ","DZA"] },
       { id: "bucket-asia", title: "Asia", kicker: "Want to visit", photo: "east-asia", alt: "Seoul skyline at night", note: "Also Borneo", codes: ["CHN","TWN","IND","BGD","LKA","NPL","BTN","MMR","BRN","TKM","KAZ","UZB","KGZ","TJK","ARE","OMN","BHR","QAT","KWT","JOR","MNG"] },
@@ -527,7 +527,7 @@
       { id: "bucket-south-america", title: "South America", kicker: "Want to visit", photo: "americas", alt: "Machu Picchu in the Andes, Peru", codes: ["VEN"] },
       { id: "bucket-oceania", title: "Oceania", kicker: "Want to visit", photo: "oceania", alt: "Sydney Opera House on the harbour", codes: ["AUS","NZL","PNG"] }
     ];
-    const SOON_TRIPS = new Set(["next"]);
+    const SOON_TRIPS = new Set([]);
     const BUCKET_TRIPS = new Set(TRIPS.filter((trip) => trip.id.startsWith("bucket-")).map((trip) => trip.id));
     const NEXT_TRIPS = new Set([...SOON_TRIPS, ...BUCKET_TRIPS]);
     const DOTS = [
