@@ -870,6 +870,7 @@ a.prov-card .more {
     justify-content: flex-end;
     align-items: center;
   }
+  header.site nav { row-gap: 4px; }
   header.site nav a { margin-left: 10px; font-size: 0.88rem; }
   .map-wrap { min-height: 360px; height: 58vh; }
   .place-card { scroll-margin-top: 168px; }

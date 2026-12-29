@@ -161,6 +161,10 @@
     --lang-active: var(--accent); --lang-active-ink: var(--accent-ink);
   }
   nav .links { display: flex; align-items: center; }
+  nav .wrap { gap: 12px; }
+  .brand, nav .links a { white-space: nowrap; }
+  nav .links a { margin-left: 16px; }
+  @media (max-width: 760px) { nav .links a:not(:last-of-type) { display: none; } }
   @media (max-width: 600px) {
     nav .links a:last-of-type { display: inline; }
     nav .links a { margin-left: 8px; white-space: nowrap; }
@@ -179,7 +183,7 @@
       <a href="#how" data-es="Cómo funciona">How it works</a>
       <a href="#validated" data-es="Qué está validado">What's validated</a>
       <a href="#costs" data-es="Costos">Costs</a>
-      <a href="#work" data-es="Trabajemos juntos">Work with me</a>
+      <a href="#work" data-es="Contacto">Work with me</a>
       <span class="lang-toggle" role="group" aria-label="Language" data-needs-js hidden><button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-set-lang="es" lang="es" title="Español" aria-pressed="false">ES</button></span>
     </div>
   </div>
@@ -296,7 +300,7 @@
 
 <section id="work">
   <div class="wrap">
-    <h2 data-es="Trabajemos juntos">Work with me</h2>
+    <h2 data-es="Trabajá conmigo">Work with me</h2>
     <p data-es="Es un servicio de consultoría, simple a propósito. Sin un proceso de venta largo y sin ninguna plataforma que comprar. Hablamos, miro tu setup, acordamos un primer grupo de tablas y me pongo a trabajar con tu equipo.">This is a consulting service, kept deliberately simple. No long sales process and no platform to buy. We talk, I look at your setup, we agree on a first set of tables, and I get to work with your team.</p>
     <div class="pilot">
       <dl>
