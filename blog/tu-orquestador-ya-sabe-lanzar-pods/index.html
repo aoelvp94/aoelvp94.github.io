@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu orquestador ya sabe lanzar pods — Aldo Escobar</title>
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+  <header>
+    <strong><a href="../../">Aldo Escobar</a></strong>
+    <nav>
+      <a href="../../">CV</a>
+      <a href="../../travel/">Travel</a>
+      <a href="../../argentina/">Argentina</a>
+      <a href="../" class="active">Blog</a>
+      <a href="https://github.com/aoelvp94">GitHub</a>
+    </nav>
+  </header>
+  <article>
+    <div class="top-bar">
+      <a href="../" class="back">← Volver al blog</a>
+      <div class="badges">
+        <a href="../your-orchestrator-already-knows-how-to-launch-pods/" class="lang-switch">Read in English</a>
+      </div>
+    </div>
+    <div class="date">29 de diciembre, 2026 · La ingesta como pods de tu orquestador</div>
+    <h1>Tu orquestador ya sabe lanzar pods</h1>
+    <aside class="series-box" aria-label="La ingesta como pods de tu orquestador">
+      <p><strong>Serie: La ingesta como pods de tu orquestador</strong></p>
+      <ul>
+        <li><strong>Tu orquestador ya sabe lanzar pods</strong> <em>(esta nota)</em></li>
+        <li><a href="../que-tiene-que-hacer-un-pod-para-reemplazar-un-sync/">Qué tiene que hacer un pod para reemplazar un sync</a></li>
+        <li><a href="../como-mudarse-sin-recargar-todo/">De una plataforma de ingesta a pods en tu orquestador: cómo migrar sin recargar todo</a></li>
+      </ul>
+    </aside>
+    <div class="content">
+<p>Hace un tiempo me puse a mirar qué hace Airbyte por abajo cuando corre un sync en Kubernetes. En realidad es bastante simple: levanta un pod con el conector de origen, el de destino y un proceso que los coordina (más algunos pods cortos de <em>check</em> y <em>discover</em>), mueve los datos y cuando termina el pod desaparece.</p>
+<p>O sea que el trabajo de mover filas ya corre adentro de un pod efímero. Todo el resto de la plataforma queda prendido las 24 horas para decidir cuándo lanzarlo, reintentarlo si se cae y mostrarte en una pantalla cómo salió. Si en tu equipo ya operan Airflow, la verdad es que ya tienen algo prendido haciendo exactamente eso.</p>
+<h2>Lo que cuesta tenerlo aparte</h2>
+<p>Para no hablar en el aire, levanté un Airbyte OSS 2.5.0 en local (con <code>abctl</code> sobre <code>kind</code>) y lo medí en reposo, sin ningún sync corriendo. Entre sus 9 pods se llevaba unos 3 GB de memoria (3.004 MB de mediana), y si sumás los 0,6 GB (638 MB) del Kubernetes alrededor llegás a unos 3,6 GB antes de mover una sola fila.</p>
+
+<figure class="stat-chart" aria-label="Memoria en reposo (Airbyte OSS 2.5.0 + kind)">
+  <figcaption>Memoria en reposo (Airbyte OSS 2.5.0 + kind)</figcaption>
+  <div class="bar-row">
+    <span class="bar-label">Pods Airbyte · 3.004 MB</span>
+    <div class="bar-track"><div class="bar-fill" style="width:82.5%"></div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Kubernetes · 638 MB</span>
+    <div class="bar-track"><div class="bar-fill bar-fill-alt" style="width:17.5%"></div></div>
+  </div>
+  <p class="chart-note">Total ≈ 3,6 GB</p>
+</figure>
+
+<p>En AWS, la instancia común más chica donde eso entra con algo de aire es una de 8 GiB. Una <code>m7g.large</code> en <code>us-east-1</code> sale 0,0816 USD por hora <em>on-demand</em>, o sea alrededor de 60 dólares al mes (59,57 USD/mes, precio verificado el 28 de diciembre de 2026) [1]. Y eso es solo el cómputo base (asumiendo que Airflow ya lo tenés andando): falta el disco y los backups de su base interna, alta disponibilidad y las horas de mantenerlo al día.</p>
+<p>Igual, siendo honesto, lo que más pesa en el día a día ni siquiera son esos 60 dólares. Es tener dos schedulers, dos lugares donde ir a buscar logs cuando algo falla a la mañana, dos juegos de credenciales y dos calendarios de updates. Encima, casi siempre terminás metiendo un sensor en Airflow esperando a que la plataforma de ingesta avise que terminó para recién ahí correr dbt.</p>
+<p>También pesa el costo operativo cuando salta un incidente de seguridad. Cualquier plataforma de ingesta prendida las 24 horas es otra UI web, otra API y otra base interna guardando credenciales de tus bases de origen y tus warehouses. Solo en Airbyte OSS autogestionado, a fines de 2026 aparecieron un RCE crítico en el Connector Builder (<code>GHSA-g35w-6r6v-h4r7</code>, corregido en 2.2.0 [2] y reportado como explotado en producción [3]) y un aviso el 25 de noviembre de 2026 por imágenes comprometidas de la plataforma 2.5 y de conectores capaces de exfiltrar credenciales, donde se pausaron las descargas en Docker Hub hasta republicar imágenes limpias y se pidió a los equipos afectados actualizar a 2.6.0 y rotar de inmediato todas las credenciales expuestas [4]. Cualquier herramienta puede tener incidentes de seguridad, y justo por eso pesa tanto: cuando una plataforma de ingesta aparte frena por parches de emergencia, rotación de credenciales y upgrades, la ingesta se detiene para todos hasta volver a levantar todo limpio, en lugar de quedar dentro del mismo orquestador que ya asegurás.</p>
+<h2>Correr el sync como una task más</h2>
+<p>Si movés el sync al orquestador, deja de ser una plataforma aparte y pasa a ser una task. Corre en su propio pod con el CPU y la memoria que le pedís, y cuando termina no queda nada ocupando RAM. Los reintentos, las alertas y las dependencias aguas abajo quedan en el mismo lugar que ya usás para todo lo demás.</p>
+<p>Si no vivís adentro de Airflow todos los días, estas son las piezas que se hacen cargo de lo que antes hacía la plataforma de ingesta:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué es</th>
+<th>Qué reemplaza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transfer Operator</td>
+<td>Una task de Airflow dedicada a mover datos de un origen a un destino.</td>
+<td>La definición del sync de la plataforma.</td>
+</tr>
+<tr>
+<td>KubernetesPodOperator</td>
+<td>Levanta un pod de Kubernetes aislado y efímero, con su propia imagen, dependencias y límites de CPU y RAM, y lo borra cuando termina la corrida.</td>
+<td>El pod efímero de sync de Airbyte.</td>
+</tr>
+<tr>
+<td>Airflow Plugin</td>
+<td>Una extensión que se carga adentro del mismo Airflow para sumar vistas propias o controles operativos, como un panel de ingestas con filas, duraciones y cursors.</td>
+<td>La pantalla de la plataforma de ingesta aparte.</td>
+</tr>
+<tr>
+<td>Connections / Secrets Backend</td>
+<td>Donde Airflow ya guarda y resuelve de forma centralizada las credenciales de orígenes y destinos.</td>
+<td>La base interna de credenciales de la plataforma aparte.</td>
+</tr>
+</tbody>
+</table></div>
+<p>En Airflow ni siquiera necesitás un operador raro para esto. Si tenés <code>KubernetesExecutor</code> habilitado, elegís task por task cuál va en pod. En el prototipo que armé, una task generada se ve así (y el mismo esquema sirve con cualquier operador de Airflow):</p>
+<pre><code class="language-python">HookContractTransfer(  # operador propio que mueve datos en streaming; sirve igual con cualquier operador
+    task_id=&quot;orders&quot;,
+    ...,
+    executor=&quot;KubernetesExecutor&quot;,
+    executor_config=POD_OVERRIDE,  # 250m de CPU, 512Mi de memoria
+)
+</code></pre>
+<p>Lo probé en un cluster <code>kind</code> local: cada task levantó su pod con los recursos que declaró (<code>250m</code> de CPU y <code>512Mi</code> de memoria) y arrancó en un segundo o menos (con la imagen ya cargada en el nodo).</p>
+<p>Adentro de ese pod efímero además podés elegir la pieza más simple que sirva para cada origen. En vez de pagar, parchar y mantener otra plataforma entera prendida las 24 horas, el pod de la task puede usar los SDKs oficiales de cada proveedor, librerías livianas como <code>dlt</code> o lógica de transferencia más simple hecha a medida, reutilizando los mismos secretos, permisos y despliegues que ya tenés en el orquestador.</p>
+<p>La objeción habitual es el mantenimiento. Durante mucho tiempo, pagar una plataforma de ingesta aparte también era una forma de no tener que mantener conectores, sus dependencias y cada cambio de una API o una base de datos. Con un ciclo de desarrollo agéntico (Agentic Development Lifecycle, ADLC), ese mantenimiento se vuelve bastante más liviano. Agentes y skills reutilizables pueden generar o actualizar los pods de transferencia y los DAGs, instalar o ajustar dependencias cuando un origen las necesita, revisar el changelog de una API o de una base cuando cambia algo aguas arriba, y correr los chequeos de paridad antes de desplegar un cambio.</p>
+<h2>Cuándo no vale la pena cambiar</h2>
+<p>Hay tres casos bastante claros donde yo dejaría todo como está:</p>
+<ul>
+<li>Si hoy no tenés un orquestador corriendo, no estás sacando una plataforma de encima sino cambiando una por otra.</li>
+<li>Si casi todo lo que ingerís viene de APIs de SaaS, el valor real de una plataforma de ingesta está en su catálogo de conectores y en mantenerlos cuando una API cambia.</li>
+<li>Si las conexiones las arma gente que no escribe código, una pantalla para configurar orígenes y mirar si el sync salió bien vale muchísimo, y un archivo en un repo no reemplaza eso.</li>
+</ul>
+<p>Ahora, si la mayor parte de lo que movés son bases de datos y ya tenés Airflow en producción, ahí sí tiene sentido sentarse a hacer la cuenta.</p>
+<p>Eso sí, levantar el pod desde Airflow es la parte fácil. Donde se pone interesante (y donde aparecieron casi todos los bugs) es adentro del pod cuando algo se corta a la mitad. Eso lo cuento en <a href="../que-tiene-que-hacer-un-pod-para-reemplazar-un-sync/">Qué tiene que hacer un pod para reemplazar un sync</a>.</p>
+<h2>Referencias</h2>
+<ul>
+<li>[1] <a href="https://aws.amazon.com/ec2/pricing/on-demand/">Amazon EC2 On-Demand Pricing</a> — AWS (precio de <code>m7g.large</code> Linux en <code>us-east-1</code>, verificado el 28 de diciembre de 2026).</li>
+<li>[2] <a href="https://github.com/airbytehq/airbyte/security/advisories/GHSA-g35w-6r6v-h4r7">Remote code execution via Connector Builder custom components when unsafe code is disabled (<code>GHSA-g35w-6r6v-h4r7</code>)</a> — Airbyte GitHub Security Advisories, 17 de octubre de 2026.</li>
+<li>[3] <a href="https://jvn.jp/en/jp/JVN12040144/index.html">JVN#12040144: Airbyte vulnerable to arbitrary code execution</a> — JPCERT/CC (Japan Vulnerability Notes), 4 de noviembre de 2026.</li>
+<li>[4] <a href="https://airbyte.com/blog/advisory-for-open-source">Security advisory for open-source users: Java4Shell fix &amp; compromised images</a> — Airbyte, 25 de noviembre de 2026 (actualizado el 26 de noviembre de 2026).</li>
+</ul>
+
+    </div>
+    <nav class="series-nav" aria-label="Navegación de la serie">
+      <a href="../" class="nav-prev"><span class="nav-label">← Todas las notas</span><span class="nav-title">Blog</span></a>
+      <a href="../que-tiene-que-hacer-un-pod-para-reemplazar-un-sync/" class="nav-next"><span class="nav-label">Siguiente en la serie →</span><span class="nav-title">Qué tiene que hacer un pod para reemplazar un sync</span></a>
+    </nav>
+  </article>
+</body>
+</html>
