@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n="inline">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Travel — Aldo Escobar</title>
+  <title data-es="Viajes — Aldo Escobar">Travel — Aldo Escobar</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     * { box-sizing: border-box; }
@@ -345,42 +345,51 @@
       .panel { border-left: 0; border-top: 1px solid rgba(255,255,255,0.06); }
       .hint { display: none; }
     }
+    @media (max-width: 768px) {
+      header { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+      header nav { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
+      header nav a { margin-left: 0; margin-right: 12px; font-size: 0.86rem; }
+      header .lang-toggle { margin-left: 0; }
+    }
   </style>
+  <link rel="stylesheet" href="../i18n/lang.css">
+  <script src="../i18n/lang.js"></script>
 </head>
 <body>
   <header>
     <strong>Aldo Escobar</strong>
     <nav>
       <a href="../">CV</a>
-      <a href="../argentina/">Argentina</a>
+      <a href="../argentina/" data-es-href="../argentina/es/">Argentina</a>
       <a href="../blog/">Blog</a>
       <a href="https://github.com/aoelvp94">GitHub</a>
+      <span class="lang-toggle" role="group" aria-label="Language" data-needs-js hidden><button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-set-lang="es" lang="es" title="Español" aria-pressed="false">ES</button></span>
     </nav>
   </header>
   <div class="stage">
     <div class="map-shell">
-      <div id="map" role="application" aria-label="Interactive world map"></div>
-      <div class="hint">Drag to move · scroll to zoom · click a country</div>
+      <div id="map" role="application" aria-label="Interactive world map" data-es-aria-label="Mapa del mundo interactivo"></div>
+      <div class="hint" data-es="Arrastrá para mover · usá la rueda para el zoom · hacé clic en un país">Drag to move · scroll to zoom · click a country</div>
       <div class="map-tools">
-        <button type="button" id="reset">Reset</button>
+        <button type="button" id="reset" data-es="Reiniciar">Reset</button>
       </div>
     </div>
     <aside class="panel">
       <div>
-        <h1>Countries I've been to</h1>
-        <p class="lede">Argentine data engineer, digital nomad since 2020. List is oldest → newest. Latest stop: Russia, December 2026.</p>
+        <h1 data-es="Países que visité">Countries I've been to</h1>
+        <p class="lede" data-es="Ingeniero de datos argentino, nómada digital desde 2020. Orden: más antiguo → más reciente. Última parada: Rusia, diciembre de 2026.">Argentine data engineer, digital nomad since 2020. List is oldest → newest. Latest stop: Russia, December 2026.</p>
       </div>
       <div class="stats">
-        <div><b id="visited-count">0</b><span>visited</span></div>
-        <div><b id="soon-count">0</b><span>visiting soon</span></div>
-        <div><b id="next-count">0</b><span>on the list</span></div>
+        <div><b id="visited-count">0</b><span data-es="visitados">visited</span></div>
+        <div><b id="soon-count">0</b><span data-es="próximamente">visiting soon</span></div>
+        <div><b id="next-count">0</b><span data-es="en la lista">on the list</span></div>
       </div>
-      <input id="q" class="search" type="search" placeholder="Search a country" autocomplete="off">
+      <input id="q" class="search" type="search" placeholder="Search a country" data-es-placeholder="Buscá un país" autocomplete="off">
       <div class="filters">
-        <button type="button" data-filter="all" class="active">All</button>
-        <button type="button" data-filter="visited">Visited</button>
-        <button type="button" data-filter="soon">Soon</button>
-        <button type="button" data-filter="next">List</button>
+        <button type="button" data-filter="all" class="active" data-es="Todos">All</button>
+        <button type="button" data-filter="visited" data-es="Visitados">Visited</button>
+        <button type="button" data-filter="soon" data-es="Pronto">Soon</button>
+        <button type="button" data-filter="next" data-es="Lista">List</button>
       </div>
       <div class="card" id="detail">
         <div class="card-body">
@@ -391,13 +400,14 @@
       </div>
       <div class="list" id="list"></div>
       <details class="credits">
-        <summary>Photo credits</summary>
-        <p>Illustrative place photos from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> (CC BY, CC BY-SA, or CC0). They are not personal shots. Authors and licenses are listed in <a href="photos/CREDITS.md">photos/CREDITS.md</a>.</p>
+        <summary data-es="Créditos de las fotos">Photo credits</summary>
+        <p data-es-html="Fotos ilustrativas de &lt;a href=&quot;https://commons.wikimedia.org/&quot;&gt;Wikimedia Commons&lt;/a&gt; (CC BY, CC BY-SA o CC0). No son fotos personales. Los autores y las licencias figuran en &lt;a href=&quot;photos/CREDITS.md&quot;&gt;photos/CREDITS.md&lt;/a&gt;.">Illustrative place photos from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> (CC BY, CC BY-SA, or CC0). They are not personal shots. Authors and licenses are listed in <a href="photos/CREDITS.md">photos/CREDITS.md</a>.</p>
       </details>
     </aside>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="countries.js"></script>
+  <script src="es.js"></script>
   <script>
     // Insertion order is chronological (oldest → newest). Russia is last among visited.
     const VISITED = new Set(["ARG","CAN","GTM","PAN","COL","ECU","PER","BOL","BRA","PRY","URY","CHL","DOM","BRB","CUB","CUW","ISL","NOR","FIN","DNK","SWE","ENG","NLD","BEL","DEU","POL","FRA","CHE","AUT","HUN","SVK","SVN","ESP","PRT","ITA","CZE","ROU","SRB","ALB","GRC","BIH","HRV","MNE","MKD","KOS","BGR","KOR","JPN","MYS","TUR","EGY","MAR","SGP","BHS","PRI","SLV","MEX","USA","VNM","KHM","LAO","THA","IDN","PHL","LUX","ARM","GEO","AZE","ISR","RUS"]);
@@ -549,7 +559,14 @@
     ];
 
     const statusOf = (a3) => VISITED.has(a3) ? "visited" : SOON.has(a3) ? "soon" : NEXT.has(a3) ? "next" : "other";
-    const labelOf = (s) => s === "visited" ? "Visited" : s === "soon" ? "Visiting soon" : s === "next" ? "On the list" : "Not on this trip";
+    const isEs = () => Boolean(window.siteLang && window.siteLang.get() === "es");
+    const MONTHS_ES = { Jan: "ene", Feb: "feb", Mar: "mar", Apr: "abr", May: "may", Jun: "jun", Jul: "jul", Aug: "ago", Sep: "sep", Oct: "oct", Nov: "nov", Dec: "dic" };
+    const t = (value) => (isEs() && window.TRAVEL_ES.text[value]) || value;
+    const dateOf = (value) => isEs() ? value.replace(/\b[A-Z][a-z]{2}\b/g, (m) => MONTHS_ES[m] || m) : value;
+    const nameOf = (a3, name) => (isEs() && window.TRAVEL_ES.countries[a3]) || name;
+    const fold = (value) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const tipOf = (a3, name) => `${nameOf(a3, name)} · ${labelOf(statusOf(a3))}`;
+    const labelOf = (s) => t(s === "visited" ? "Visited" : s === "soon" ? "Visiting soon" : s === "next" ? "On the list" : "Not on this trip");
     const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     const asPhotos = (value) => {
       if (!value) return [];
@@ -589,8 +606,7 @@
       onEachFeature: (f, shape) => {
         const { a3, name } = f.properties;
         layers[a3] = shape;
-        const s = statusOf(a3);
-        shape.bindTooltip(`${name} · ${labelOf(s)}`, { sticky: true, className: "tip", opacity: 1 });
+        shape.bindTooltip(() => tipOf(a3, name), { sticky: true, className: "tip", opacity: 1 });
         shape.on("mouseover", () => {
           shape.setStyle({ weight: 1.6, fillOpacity: 1, color: "#fff" });
           shape.bringToFront();
@@ -611,7 +627,7 @@
         fillColor: s === "soon" ? "#14b8a6" : s === "next" ? "#f59e0b" : "#3b82f6",
         fillOpacity: 1
       }).addTo(map);
-      marker.bindTooltip(`${dot.name} · ${labelOf(s)}`, { sticky: true, className: "tip", opacity: 1 });
+      marker.bindTooltip(() => tipOf(dot.a3, dot.name), { sticky: true, className: "tip", opacity: 1 });
       marker.on("click", () => focusCountry(dot.a3));
     });
 
@@ -633,15 +649,15 @@
     function imgTag(photo, className, eager, height) {
       const loading = eager ? "eager" : "lazy";
       const h = height || 84;
-      return `<img class="${className}" src="${esc(photo.src)}" alt="${esc(photo.alt)}" width="336" height="${h}" loading="${loading}" decoding="async">`;
+      return `<img class="${className}" src="${esc(photo.src)}" alt="${esc(t(photo.alt))}" width="336" height="${h}" loading="${loading}" decoding="async">`;
     }
 
     function emptyDetail() {
-      detail.innerHTML = `<div class="card-body"><div class="kicker">Map</div><h2>Pick a country</h2><p>Zoom in and click, or choose one from the list.</p></div>`;
+      detail.innerHTML = `<div class="card-body"><div class="kicker">${t("Map")}</div><h2>${t("Pick a country")}</h2><p>${t("Zoom in and click, or choose one from the list.")}</p></div>`;
     }
 
     function renderList() {
-      const q = document.getElementById("q").value.trim().toLowerCase();
+      const q = fold(document.getElementById("q").value.trim());
       const keepScroll = list.scrollTop;
       list.innerHTML = "";
       let firstImage = true;
@@ -651,14 +667,14 @@
         if (filter === "visited" && NEXT_TRIPS.has(trip.id)) return;
         if (filter === "soon" && !SOON_TRIPS.has(trip.id)) return;
         if (filter === "next" && !BUCKET_TRIPS.has(trip.id)) return;
-        const rows = catalog.filter((c) => trip.codes.includes(c.a3) && c.name.toLowerCase().includes(q));
+        const rows = catalog.filter((c) => trip.codes.includes(c.a3) && (fold(nameOf(c.a3, c.name)).includes(q) || fold(c.name).includes(q)));
         if (!rows.length) return;
 
         if (trip.id === "next" && !wroteSoonLabel) {
           wroteSoonLabel = true;
           const label = document.createElement("div");
           label.className = "list-label soon-label";
-          label.textContent = "Visiting soon";
+          label.textContent = t("Visiting soon");
           list.appendChild(label);
         }
 
@@ -666,18 +682,18 @@
           wroteBucketLabel = true;
           const label = document.createElement("div");
           label.className = "list-label";
-          label.textContent = "Bucket list by continent";
+          label.textContent = t("Bucket list by continent");
           list.appendChild(label);
         }
 
         const head = document.createElement("div");
         if (trip.id.startsWith("bucket-")) {
           head.className = "continent-head" + (trip.note ? " has-note" : "");
-          const note = trip.note ? `<p class="continent-note">${esc(trip.note)}</p>` : "";
-          head.innerHTML = `<div><strong>${esc(trip.title)}</strong>${note}</div><span>${esc(trip.kicker)}</span>`;
+          const note = trip.note ? `<p class="continent-note">${esc(t(trip.note))}</p>` : "";
+          head.innerHTML = `<div><strong>${esc(t(trip.title))}</strong>${note}</div><span>${esc(dateOf(t(trip.kicker)))}</span>`;
         } else {
           head.className = "trip-head" + (trip.id === "next" ? " soon-trip" : "");
-          head.innerHTML = `${imgTag({ src: `photos/${trip.photo}.webp`, alt: trip.alt }, "", firstImage, 78)}<div class="lbl"><strong>${esc(trip.title)}</strong><span>${esc(trip.kicker)}</span></div>`;
+          head.innerHTML = `${imgTag({ src: `photos/${trip.photo}.webp`, alt: trip.alt }, "", firstImage, 78)}<div class="lbl"><strong>${esc(t(trip.title))}</strong><span>${esc(dateOf(t(trip.kicker)))}</span></div>`;
           firstImage = false;
         }
         list.appendChild(head);
@@ -686,13 +702,13 @@
           const btn = document.createElement("button");
           btn.type = "button";
           const photo = photoOf(c.a3);
-          const tag = WHEN[c.a3] || labelOf(c.status);
+          const tag = WHEN[c.a3] ? dateOf(WHEN[c.a3]) : labelOf(c.status);
           if (photo) {
             btn.className = "shot" + (selected === c.a3 ? " on" : "");
-            btn.innerHTML = `${imgTag(photo, "", false, 44)}<span class="name"><i class="dot ${c.status}"></i>${esc(c.name)}</span><span class="tag">${esc(tag)}</span>`;
+            btn.innerHTML = `${imgTag(photo, "", false, 44)}<span class="name"><i class="dot ${c.status}"></i>${esc(nameOf(c.a3, c.name))}</span><span class="tag">${esc(tag)}</span>`;
           } else {
             btn.className = selected === c.a3 ? "on" : "";
-            btn.innerHTML = `<span><i class="dot ${c.status}"></i>${esc(c.name)}</span><span class="tag">${esc(tag)}</span>`;
+            btn.innerHTML = `<span><i class="dot ${c.status}"></i>${esc(nameOf(c.a3, c.name))}</span><span class="tag">${esc(tag)}</span>`;
           }
           btn.addEventListener("click", () => focusCountry(c.a3));
           list.appendChild(btn);
@@ -709,17 +725,22 @@
       shape.setStyle({ weight: 2, color: "#fff", fillOpacity: 1 });
       shape.bringToFront();
       map.flyToBounds(shape.getBounds(), { padding: [48, 48], maxZoom: 5, duration: 0.7 });
-      const name = shape.feature.properties.name;
+      renderDetail(a3);
+      renderList();
+    }
+
+    function renderDetail(a3) {
+      const name = nameOf(a3, layers[a3].feature.properties.name);
       const s = statusOf(a3);
       const photos = photosOf(a3);
-      const when = WHEN[a3] ? ` · ${WHEN[a3]}` : "";
-      const blurb = s === "visited" ? "Already been here." : s === "soon" ? (WHEN[a3] ? "Visiting on the next stretch." : "Visiting soon.") : s === "next" ? "On the bucket list." : "Not part of this map yet.";
+      const when = WHEN[a3] ? ` · ${dateOf(WHEN[a3])}` : "";
+      const blurb = t(s === "visited" ? "Already been here." : s === "soon" ? (WHEN[a3] ? "Visiting on the next stretch." : "Visiting soon.") : s === "next" ? "On the bucket list." : "Not part of this map yet.");
       let media = "";
       if (photos.length > 1) {
         const thumbs = photos.map((p, i) =>
-          `<button type="button" class="${i === 0 ? "on" : ""}" data-photo="${i}" aria-label="Photo ${i + 1} of ${photos.length}: ${esc(p.alt)}"><img src="${esc(p.src)}" alt="" width="64" height="40"></button>`
+          `<button type="button" class="${i === 0 ? "on" : ""}" data-photo="${i}" aria-label="${isEs() ? `Foto ${i + 1} de ${photos.length}` : `Photo ${i + 1} of ${photos.length}`}: ${esc(t(p.alt))}"><img src="${esc(p.src)}" alt="" width="64" height="40"></button>`
         ).join("");
-        media = `<div class="gallery" data-gallery>${imgTag(photos[0], "hero", true, 118)}<div class="gallery-thumbs" role="tablist" aria-label="Photos of ${esc(name)}">${thumbs}</div></div>`;
+        media = `<div class="gallery" data-gallery>${imgTag(photos[0], "hero", true, 118)}<div class="gallery-thumbs" role="tablist" aria-label="${isEs() ? "Fotos de" : "Photos of"} ${esc(name)}">${thumbs}</div></div>`;
       } else if (photos.length === 1) {
         media = imgTag(photos[0], "hero", true, 118);
       }
@@ -731,7 +752,7 @@
           const photo = photos[index];
           if (!photo) return;
           hero.src = photo.src;
-          hero.alt = photo.alt;
+          hero.alt = t(photo.alt);
           gallery.querySelectorAll("[data-photo]").forEach((btn) => {
             btn.classList.toggle("on", Number(btn.dataset.photo) === index);
           });
@@ -748,7 +769,6 @@
           }
         });
       }
-      renderList();
     }
 
     document.getElementById("q").addEventListener("input", renderList);
@@ -766,6 +786,17 @@
       map.flyTo(homeCenter, homeZoom, { duration: 0.6 });
       renderList();
     });
+    function applyLang() {
+      [[".leaflet-control-zoom-in", "Zoom in"], [".leaflet-control-zoom-out", "Zoom out"]].forEach(([selector, label]) => {
+        const control = document.querySelector(selector);
+        if (!control) return;
+        control.title = t(label);
+        control.setAttribute("aria-label", t(label));
+      });
+      if (selected) renderDetail(selected); else emptyDetail();
+      renderList();
+    }
+    document.addEventListener("site-lang-change", applyLang);
     renderList();
   </script>
 </body>

@@ -1,12 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n="inline">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aldo Escobar</title>
   <style>
     html, body { margin: 0; background: #4a4a4a; }
-    iframe { display: block; width: 100%; height: 100vh; border: 0; }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 6px 16px;
+      background: #071018;
+      color: #b7c6d6;
+      font: 0.85rem/1.35 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+    .lang-bar .lang-toggle { margin-left: 0; flex-shrink: 0; }
+    iframe { display: block; width: 100%; flex: 1 0 auto; height: calc(100vh - 40px); border: 0; }
     #pages { display: none; padding: 8px 0 24px; }
     #pages img {
       display: block;
@@ -20,11 +32,30 @@
       #pages { display: block; }
     }
   </style>
+  <link rel="stylesheet" href="i18n/lang.css">
+  <script src="i18n/lang.js"></script>
 </head>
 <body>
-  <iframe src="cv.pdf" title="Curriculum vitae of Aldo Escobar"></iframe>
+  <div class="lang-bar" data-needs-js hidden>
+    <span data-only="es" hidden>El CV está disponible solo en inglés.</span>
+    <span class="lang-toggle" role="group" aria-label="Language" data-needs-js hidden><button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-set-lang="es" lang="es" title="Español" aria-pressed="false">ES</button></span>
+  </div>
+  <iframe src="cv.pdf" title="Curriculum vitae of Aldo Escobar" data-es-title="Curriculum vitae de Aldo Escobar"></iframe>
   <div id="pages">
     <!-- pages -->
   </div>
+  <script>
+    (function () {
+      var imgs = document.querySelectorAll("#pages img");
+      var original = Array.prototype.map.call(imgs, function (img) { return img.alt; });
+      document.addEventListener("site-lang-change", function (event) {
+        imgs.forEach(function (img, i) {
+          img.alt = event.detail === "es"
+            ? original[i].replace("Curriculum vitae, page ", "Curriculum vitae, página ")
+            : original[i];
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

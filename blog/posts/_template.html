@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="en" data-i18n="inline">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TÍTULO DEL POST — Aldo Escobar</title>
+  <title data-es="TÍTULO DEL POST — Aldo Escobar">POST TITLE — Aldo Escobar</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -81,25 +81,48 @@
       article { padding: 32px 18px 60px; }
       h1 { font-size: 1.75rem; }
       .content { font-size: 1rem; }
+      header { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+      header nav { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
+      header nav a { margin-left: 0; margin-right: 12px; font-size: 0.86rem; }
+      header .lang-toggle { margin-left: 0; }
     }
   </style>
+  <link rel="stylesheet" href="../../i18n/lang.css">
+  <script src="../../i18n/lang.js"></script>
 </head>
 <body>
   <header>
     <strong>Aldo Escobar</strong>
     <nav>
       <a href="../../">CV</a>
-      <a href="../../travel/">Travel</a>
-      <a href="../../argentina/">Argentina</a>
+      <a href="../../travel/" data-es="Viajes">Travel</a>
+      <a href="../../argentina/" data-es-href="../../argentina/es/">Argentina</a>
       <a href="../">Blog</a>
       <a href="https://github.com/aoelvp94">GitHub</a>
+      <span class="lang-toggle" role="group" aria-label="Language" data-needs-js hidden><button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-set-lang="es" lang="es" title="Español" aria-pressed="false">ES</button></span>
     </nav>
   </header>
   <article>
-    <a href="../" class="back">← Volver al blog</a>
-    <div class="date">DD de MMMM, YYYY</div>
-    <h1>TÍTULO DEL POST</h1>
-    <div class="content">
+    <a href="../" class="back" data-es="← Volver al blog">← Back to blog</a>
+    <div class="date" data-es="DD de MMMM, YYYY">MMMM DD, YYYY</div>
+    <h1 data-es="TÍTULO DEL POST">POST TITLE</h1>
+    <div class="content" data-only="en">
+      <p>
+        Your content goes here. Use <strong>bold</strong> for emphasis, lists to organize, and paragraphs for structure.
+      </p>
+      <p>
+        Example list:
+      </p>
+      <ul>
+        <li>Point one</li>
+        <li>Point two</li>
+        <li>Point three</li>
+      </ul>
+      <p>
+        More content.
+      </p>
+    </div>
+    <div class="content" data-only="es" hidden>
       <p>
         Tu contenido acá. Usá <strong>negrita</strong> para destacar, listas para organizar, y párrafos para estructurar.
       </p>

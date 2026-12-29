@@ -2538,20 +2538,35 @@ def nearby_html(slugs, lang, prefix):
     return "\n          ".join(links)
 
 
+def lang_head(depth_to_site):
+    return (
+        f'<link rel="stylesheet" href="{depth_to_site}i18n/lang.css">\n'
+        f'  <script src="{depth_to_site}i18n/lang.js"></script>'
+    )
+
+
+def html_tag(lang, es_href, extra=""):
+    # English lives at /argentina/, Spanish at /argentina/es/.
+    if lang == "en":
+        return f'<html lang="en"{extra} data-i18n="page" data-es-url="{es_href}">'
+    return f'<html lang="es-AR"{extra} data-i18n="page">'
+
+
 def header_nav(lang, es_href, en_href, depth_to_site):
-    es_cur = ' aria-current="page"' if lang != "en" else ""
-    en_cur = ' aria-current="page"' if lang == "en" else ""
+    def opt(code, href, title):
+        cur = ' aria-current="true"' if code == lang else ""
+        return f'<a href="{href}" hreflang="{code}" lang="{code}" title="{title}" data-set-lang="{code}"{cur}>{code.upper()}</a>'
+
     label = "Language" if lang == "en" else "Idioma"
+    travel = "Travel" if lang == "en" else "Viajes"
     return f"""  <header class="site">
     <strong>Aldo Escobar</strong>
     <nav>
       <a href="{depth_to_site}">CV</a>
-      <a href="{depth_to_site}travel/">Travel</a>
+      <a href="{depth_to_site}travel/">{travel}</a>
       <a href="{depth_to_site}blog/">Blog</a>
       <a href="https://github.com/aoelvp94">GitHub</a>
-      <span class="lang" aria-label="{label}">
-        <a href="{es_href}" hreflang="es"{es_cur}>ES</a><span class="sep" aria-hidden="true">|</span><a href="{en_href}" hreflang="en"{en_cur}>EN</a>
-      </span>
+      <span class="lang-toggle" role="group" aria-label="{label}">{opt("en", en_href, "English")}{opt("es", es_href, "Español")}</span>
     </nav>
   </header>"""
 
@@ -2561,14 +2576,14 @@ def province_page(p, lang):
     other = "en" if lang == "es" else "es"
     slug = p["slug"]
     if lang == "es":
-        depth_site = "../../"
-        css = "../guide.css"
+        depth_site = "../../../"
+        css = "../../guide.css"
         hub = "../"
         es_href = "./"
-        en_href = f"../en/{slug}/"
+        en_href = f"../../{slug}/"
         nearby_prefix = "../"
-        hreflang_es = f"https://aoelvp94.github.io/argentina/{slug}/"
-        hreflang_en = f"https://aoelvp94.github.io/argentina/en/{slug}/"
+        hreflang_es = f"https://aoelvp94.github.io/argentina/es/{slug}/"
+        hreflang_en = f"https://aoelvp94.github.io/argentina/{slug}/"
         title = f"{loc['name']} — guía de Aldo"
         desc = loc["teaser"]
         crumb = f'<a href="../">Guía Argentina</a> / {loc["name"]}'
@@ -2594,14 +2609,14 @@ def province_page(p, lang):
         fx = "USD al ~ARS 1.550 (BNA, nov. 2026). El peso se mueve: usá el número para saber si es un café o un sueldo. Tarifas públicas del operador o de APN; si no hay hoja, GetYourGuide / Viator / foros locales — no un precio inventado."
         last = f'<p><a href="../">Volver a la guía</a> · transporte, micros y plata nacional están en la hub. Cabotaje a principios de nov. 2026: Aerolíneas Argentinas y JetSMART.</p>'
     else:
-        depth_site = "../../../"
-        css = "../../guide.css"
+        depth_site = "../../"
+        css = "../guide.css"
         hub = "../"
-        es_href = f"../../{slug}/"
+        es_href = f"../es/{slug}/"
         en_href = "./"
         nearby_prefix = "../"
-        hreflang_es = f"https://aoelvp94.github.io/argentina/{slug}/"
-        hreflang_en = f"https://aoelvp94.github.io/argentina/en/{slug}/"
+        hreflang_es = f"https://aoelvp94.github.io/argentina/es/{slug}/"
+        hreflang_en = f"https://aoelvp94.github.io/argentina/{slug}/"
         title = f"{loc['name']} — Aldo’s guide"
         desc = loc["teaser"]
         crumb = f'<a href="../">Argentina guide</a> / {loc["name"]}'
@@ -2626,18 +2641,6 @@ def province_page(p, lang):
         tours_empty = "There is no single operator here I can name with a public rate sheet. Park or outing: confirm on the ground and read this season’s reviews."
         fx = "USD at ~ARS 1,550 (BNA, Nov 2026). Pesos move: use the number to know whether you are talking about a coffee or a salary. Public operator or APN fares; if there is no sheet, GetYourGuide / Viator / local forums — not an invented price."
         last = f'<p><a href="../">Back to the guide</a> · national transport, long-distance buses, and money live on the hub. Domestic air as of early Nov 2026: Aerolíneas Argentinas and JetSMART.</p>'
-
-    # EN province nearby links are sibling folders under /argentina/en/
-    if lang == "en":
-        nearby_prefix = "../"
-        depth_site = "../../../"
-        # wait: argentina/en/jujuy/ -> site root is ../../..  that's argentina/en/jujuy -> en -> argentina -> repo. Yes ../../../
-        # CV is at repo root. argentina/en/jujuy/index.html -> ../../../ is repo root. Good.
-        # hub EN is ../ (argentina/en/)
-        # nearby EN provinces: ../salta/ 
-    else:
-        depth_site = "../../"
-        # argentina/jujuy/ -> ../../ is repo root. Good.
 
     do_items = "\n        ".join(f"<li>{item}</li>" for item in loc["do"])
     tours = p["tours"]
@@ -2704,10 +2707,9 @@ def province_page(p, lang):
 
     extra_anchor = f' id="{p["extra_id"]}"' if p.get("extra_id") else ""
     legs = legs_html(p["legs_en"] if lang == "en" else p["legs_es"])
-    lang_attr = "en" if lang == "en" else "es-AR"
 
     return f"""<!DOCTYPE html>
-<html lang="{lang_attr}">
+{html_tag(lang, es_href)}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2716,6 +2718,7 @@ def province_page(p, lang):
   <link rel="alternate" hreflang="es" href="{hreflang_es}">
   <link rel="alternate" hreflang="en" href="{hreflang_en}">
   <link rel="stylesheet" href="{css}">
+  {lang_head(depth_site)}
 </head>
 <body>
 {header_nav(lang, es_href, en_href, depth_site)}
@@ -2959,6 +2962,7 @@ def patch_hub(path: Path, lang: str):
     end = text.find('<div class="section" id="transporte">')
     if start == -1 or end == -1:
         raise SystemExit(f"hub markers missing in {path}")
+    start = text.rfind("\n", 0, start) + 1
     text = text[:start] + hub_grid(lang) + "\n" + text[end:]
 
     for old, new in LINK_MAP:
@@ -3055,10 +3059,10 @@ def curiosidades_page(lang):
 
     n = len(CURIOSIDADES)
     if lang == "en":
-        depth_site = "../../../"
-        css = "../../guide.css"
+        depth_site = "../../"
+        css = "../guide.css"
         hub = "../"
-        es_href = "../../curiosidades/"
+        es_href = "../es/curiosidades/"
         en_href = "./"
         title = "Curiosity / for when you go — Aldo’s Argentina guide"
         desc = "Side-trip tips for Argentina: not visited pins. Distances, seasons, and public price ranges."
@@ -3076,16 +3080,15 @@ def curiosidades_page(lang):
         )
         last = '<p><a href="../">Back to the guide</a> · national transport, buses, and money live on the hub.</p>'
         toc_hub = "Guide"
-        hreflang_es = "https://aoelvp94.github.io/argentina/curiosidades/"
-        hreflang_en = "https://aoelvp94.github.io/argentina/en/curiosidades/"
-        lang_attr = "en"
+        hreflang_es = "https://aoelvp94.github.io/argentina/es/curiosidades/"
+        hreflang_en = "https://aoelvp94.github.io/argentina/curiosidades/"
         toc_label = "On this page"
     else:
-        depth_site = "../../"
-        css = "../guide.css"
+        depth_site = "../../../"
+        css = "../../guide.css"
         hub = "../"
         es_href = "./"
-        en_href = "../en/curiosidades/"
+        en_href = "../../curiosidades/"
         title = "Curiosidades / para cuando vayas — guía de Aldo"
         desc = "Tips de saltos al lado en Argentina: no son pines visitados. Distancias, épocas y rangos públicos."
         crumb = '<a href="../">Guía Argentina</a> / Curiosidades'
@@ -3102,15 +3105,14 @@ def curiosidades_page(lang):
         )
         last = '<p><a href="../">Volver a la guía</a> · transporte, micros y plata nacional están en la hub.</p>'
         toc_hub = "Guía"
-        hreflang_es = "https://aoelvp94.github.io/argentina/curiosidades/"
-        hreflang_en = "https://aoelvp94.github.io/argentina/en/curiosidades/"
-        lang_attr = "es-AR"
+        hreflang_es = "https://aoelvp94.github.io/argentina/es/curiosidades/"
+        hreflang_en = "https://aoelvp94.github.io/argentina/curiosidades/"
         toc_label = "Índice"
 
     toc = "\n".join(toc_links)
     body_sections = "\n\n".join(sections)
     return f"""<!DOCTYPE html>
-<html lang="{lang_attr}">
+{html_tag(lang, es_href)}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3118,8 +3120,9 @@ def curiosidades_page(lang):
   <meta name="description" content="{desc}">
   <link rel="alternate" hreflang="es" href="{hreflang_es}">
   <link rel="alternate" hreflang="en" href="{hreflang_en}">
-  <link rel="alternate" hreflang="x-default" href="{hreflang_es}">
+  <link rel="alternate" hreflang="x-default" href="{hreflang_en}">
   <link rel="stylesheet" href="{css}">
+  {lang_head(depth_site)}
 </head>
 <body>
 {header_nav(lang, es_href, en_href, depth_site)}
@@ -3149,22 +3152,42 @@ def curiosidades_page(lang):
 """
 
 
+def legacy_redirect(target, canonical):
+    """Old /argentina/en/ URLs forward to the English page at /argentina/."""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argentina — Aldo Escobar’s guide</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{canonical}">
+  <script>location.replace("{target}" + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+  <p><a href="{target}">Continue to the Argentina guide</a></p>
+</body>
+</html>
+"""
+
+
+def write(path: Path, text: str):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
 def main():
-    for p in PROVINCES:
-        es_dir = ROOT / p["slug"]
-        en_dir = ROOT / "en" / p["slug"]
-        es_dir.mkdir(parents=True, exist_ok=True)
-        en_dir.mkdir(parents=True, exist_ok=True)
-        (es_dir / "index.html").write_text(province_page(p, "es"), encoding="utf-8")
-        (en_dir / "index.html").write_text(province_page(p, "en"), encoding="utf-8")
-    es_c = ROOT / "curiosidades"
-    en_c = ROOT / "en" / "curiosidades"
-    es_c.mkdir(parents=True, exist_ok=True)
-    en_c.mkdir(parents=True, exist_ok=True)
-    (es_c / "index.html").write_text(curiosidades_page("es"), encoding="utf-8")
-    (en_c / "index.html").write_text(curiosidades_page("en"), encoding="utf-8")
-    patch_hub(ROOT / "index.html", "es")
-    patch_hub(ROOT / "en" / "index.html", "en")
+    pages = [(p["slug"], lambda lang, p=p: province_page(p, lang)) for p in PROVINCES]
+    pages.append(("curiosidades", curiosidades_page))
+    base = "https://aoelvp94.github.io/argentina/"
+    for slug, build in pages:
+        write(ROOT / slug / "index.html", build("en"))
+        write(ROOT / "es" / slug / "index.html", build("es"))
+        write(ROOT / "en" / slug / "index.html", legacy_redirect(f"../../{slug}/", f"{base}{slug}/"))
+    write(ROOT / "en" / "index.html", legacy_redirect("../", base))
+    patch_hub(ROOT / "index.html", "en")
+    patch_hub(ROOT / "es" / "index.html", "es")
     print(
         f"wrote {len(PROVINCES)} provinces × 2 + {len(CURIOSIDADES)} curiosidades × 2 + patched hub"
     )
