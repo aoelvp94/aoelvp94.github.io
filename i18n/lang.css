@@ -1,0 +1,49 @@
+[data-only][hidden], [data-needs-js][hidden] { display: none !important; }
+html.lang-pending body { visibility: hidden; }
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 16px;
+  padding: 2px;
+  border: 1px solid var(--lang-line, rgba(255, 255, 255, 0.16));
+  border-radius: 999px;
+  vertical-align: middle;
+  white-space: nowrap;
+  line-height: 1;
+}
+.lang-toggle.lang-toggle > a,
+.lang-toggle.lang-toggle > button {
+  display: inline-block;
+  margin: 0;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lang-muted, #b7c6d6);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lang-toggle.lang-toggle > a:hover,
+.lang-toggle.lang-toggle > button:hover {
+  color: var(--lang-ink, #fff);
+  text-decoration: none;
+}
+.lang-toggle.lang-toggle > [aria-pressed="true"],
+.lang-toggle.lang-toggle > [aria-current="true"] {
+  background: var(--lang-active, #1d4ed8);
+  color: var(--lang-active-ink, #fff);
+}
+.lang-toggle > :focus-visible { outline: 2px solid #60a5fa; outline-offset: 1px; }
+
+@media (max-width: 768px) {
+  .lang-toggle { margin-left: 10px; }
+  .lang-toggle.lang-toggle > a,
+  .lang-toggle.lang-toggle > button { padding: 5px 7px; }
+}

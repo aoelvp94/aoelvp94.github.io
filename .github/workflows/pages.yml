@@ -53,8 +53,10 @@ jobs:
           cp -r argentina site/
           cp -r blog site/
           cp -r ingestion site/
+          cp -r i18n site/
           test -f site/argentina/index.html
-          test -f site/argentina/en/index.html
+          test -f site/argentina/es/index.html
+          test -f site/i18n/lang.js
           test -f site/ingestion/index.html
 
       - uses: actions/upload-pages-artifact@v3

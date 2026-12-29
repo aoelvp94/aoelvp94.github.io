@@ -1,36 +1,71 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="en" data-i18n="inline">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blog — Aldo Escobar</title>
   <link rel="stylesheet" href="./blog.css">
+  <link rel="stylesheet" href="../i18n/lang.css">
+  <script src="../i18n/lang.js"></script>
 </head>
 <body>
   <header>
     <strong><a href="../">Aldo Escobar</a></strong>
     <nav>
       <a href="../">CV</a>
-      <a href="../travel/">Travel</a>
-      <a href="../argentina/">Argentina</a>
+      <a href="../travel/" data-es="Viajes">Travel</a>
+      <a href="../argentina/" data-es-href="../argentina/es/">Argentina</a>
       <a href="./" class="active">Blog</a>
       <a href="https://github.com/aoelvp94">GitHub</a>
+      <span class="lang-toggle" role="group" aria-label="Language" data-needs-js hidden><button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-set-lang="es" lang="es" title="Español" aria-pressed="false">ES</button></span>
     </nav>
   </header>
   <main>
     <div class="index-head">
       <h1>Blog</h1>
     </div>
-    <p class="intro">
-      Notas, reflexiones y apuntes del camino. Data engineering, viajes y lo que venga.
+    <p class="intro" data-es="Notas, reflexiones y apuntes del camino. Data engineering, viajes y lo que venga.">
+      Notes, thoughts, and things I've picked up along the way. Data engineering, travel, and whatever else comes up.
     </p>
 
-    <div class="lang-tabs" role="tablist" aria-label="Idioma / Language">
-      <button class="lang-tab" role="tab" id="tab-es" aria-controls="panel-es" aria-selected="true" data-lang="es">Español (3)</button>
-      <button class="lang-tab" role="tab" id="tab-en" aria-controls="panel-en" aria-selected="false" data-lang="en">English (3)</button>
-    </div>
+    <section class="lang-panel" id="panel-en" lang="en" data-only="en">
+      <div class="series-banner">
+        <div class="series-kicker">Series · 3 posts</div>
+        <h2>Ingestion as pods of your orchestrator</h2>
+        <p>Architecture and costs, failure modes inside the pod, and how to migrate without reloading everything.</p>
+      </div>
+      <div class="posts">
+      <div class="post-card">
+        <div class="meta">
+          <span>December 29, 2026</span>
+          <span>·</span>
+          <span>Note A</span>
+        </div>
+        <h3><a href="./your-orchestrator-already-knows-how-to-launch-pods/">Your orchestrator already knows how to launch pods</a></h3>
+        <p class="excerpt">A while back I spent some time looking at what Airbyte actually does under the hood when it runs a sync on Kubernetes. It spins up a pod with the source connector, the destination connector, and a small process coordinating them, copies the data, and then the pod goes away.</p>
+      </div>
+      <div class="post-card">
+        <div class="meta">
+          <span>December 29, 2026</span>
+          <span>·</span>
+          <span>Note B</span>
+        </div>
+        <h3><a href="./what-a-pod-has-to-do-to-replace-a-sync/">What a pod has to do to replace a sync</a></h3>
+        <p class="excerpt">You can write the first version of a pod-based sync in an afternoon: run a SELECT against the source, INSERT into the destination, and call it a day. That works fine right up until a pod gets killed halfway through.</p>
+      </div>
+      <div class="post-card">
+        <div class="meta">
+          <span>December 29, 2026</span>
+          <span>·</span>
+          <span>Note C</span>
+        </div>
+        <h3><a href="./how-to-move-without-reloading-everything/">From an ingestion platform to pods in your orchestrator: how to migrate without reloading everything</a></h3>
+        <p class="excerpt">In real life nobody shuts off their ingestion platform on a Friday afternoon and flips on a new one Monday morning. Dashboards depend on those tables, and nobody wants to backfill large tables from scratch.</p>
+      </div>
+      </div>
+    </section>
 
-    <section class="lang-panel" id="panel-es" role="tabpanel" aria-labelledby="tab-es">
+    <section class="lang-panel" id="panel-es" lang="es-AR" data-only="es" hidden>
       <div class="series-banner">
         <div class="series-kicker">Serie · 3 notas</div>
         <h2>La ingesta como pods de tu orquestador</h2>
@@ -67,60 +102,9 @@
       </div>
     </section>
 
-    <section class="lang-panel" id="panel-en" role="tabpanel" aria-labelledby="tab-en" hidden>
-      <div class="series-banner">
-        <div class="series-kicker">Series · 3 posts</div>
-        <h2>Ingestion as pods of your orchestrator</h2>
-        <p>Architecture and costs, failure modes inside the pod, and how to migrate without reloading everything.</p>
-      </div>
-      <div class="posts">
-      <div class="post-card">
-        <div class="meta">
-          <span>December 29, 2026</span>
-          <span>·</span>
-          <span>Note A</span>
-        </div>
-        <h3><a href="./your-orchestrator-already-knows-how-to-launch-pods/">Your orchestrator already knows how to launch pods</a></h3>
-        <p class="excerpt">A while back I spent some time looking at what Airbyte actually does under the hood when it runs a sync on Kubernetes. It spins up a pod with the source connector, the destination connector, and a small process coordinating them, copies the data, and then the pod goes away.</p>
-      </div>
-      <div class="post-card">
-        <div class="meta">
-          <span>December 29, 2026</span>
-          <span>·</span>
-          <span>Note B</span>
-        </div>
-        <h3><a href="./what-a-pod-has-to-do-to-replace-a-sync/">What a pod has to do to replace a sync</a></h3>
-        <p class="excerpt">You can write the first version of a pod-based sync in an afternoon: run a SELECT against the source, INSERT into the destination, and call it a day. That works fine right up until a pod gets killed halfway through.</p>
-      </div>
-      <div class="post-card">
-        <div class="meta">
-          <span>December 29, 2026</span>
-          <span>·</span>
-          <span>Note C</span>
-        </div>
-        <h3><a href="./how-to-move-without-reloading-everything/">From an ingestion platform to pods in your orchestrator: how to migrate without reloading everything</a></h3>
-        <p class="excerpt">In real life nobody shuts off their ingestion platform on a Friday afternoon and flips on a new one Monday morning. Dashboards depend on those tables, and nobody wants to backfill large tables from scratch.</p>
-      </div>
-      </div>
-    </section>
+    <noscript>
+      <p class="noscript-links" lang="es-AR">En español: <a href="./tu-orquestador-ya-sabe-lanzar-pods/">Tu orquestador ya sabe lanzar pods</a> · <a href="./que-tiene-que-hacer-un-pod-para-reemplazar-un-sync/">Qué tiene que hacer un pod para reemplazar un sync</a> · <a href="./como-mudarse-sin-recargar-todo/">De una plataforma de ingesta a pods en tu orquestador: cómo migrar sin recargar todo</a></p>
+    </noscript>
   </main>
-
-  <script>
-    (function () {
-      var tabs = document.querySelectorAll('.lang-tab');
-      var panels = { es: document.getElementById('panel-es'), en: document.getElementById('panel-en') };
-      function select(lang) {
-        tabs.forEach(function (t) {
-          t.setAttribute('aria-selected', t.dataset.lang === lang ? 'true' : 'false');
-        });
-        Object.keys(panels).forEach(function (k) {
-          panels[k].hidden = k !== lang;
-        });
-      }
-      tabs.forEach(function (t) {
-        t.addEventListener('click', function () { select(t.dataset.lang); });
-      });
-    })();
-  </script>
 </body>
 </html>

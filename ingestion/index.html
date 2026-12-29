@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-i18n="inline">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ingestion migration, inside your orchestrator · Aldo Escobar</title>
-<meta name="description" content="Move Airbyte connections into native Airflow or orchestrator tasks you own. Validated table by table, cut over gradually, one platform instead of two.">
+<title data-es="Migración de ingesta, dentro de tu orquestador · Aldo Escobar">Ingestion migration, inside your orchestrator · Aldo Escobar</title>
+<meta name="description" content="Move Airbyte connections into native Airflow or orchestrator tasks you own. Validated table by table, cut over gradually, one platform instead of two." data-es-content="Pasá tus conexiones de Airbyte a tasks nativas de Airflow o de tu orquestador, con código propio. Validado tabla por tabla, con una migración gradual y una sola plataforma en vez de dos.">
 <link rel="canonical" href="https://aoelvp94.github.io/ingestion/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aoelvp94.github.io/ingestion/">
-<meta property="og:title" content="Ingestion migration, inside your orchestrator · Aldo Escobar">
-<meta property="og:description" content="Move Airbyte connections into native Airflow or orchestrator tasks you own. Validated table by table, cut over gradually, one platform instead of two.">
+<meta property="og:title" content="Ingestion migration, inside your orchestrator · Aldo Escobar" data-es-content="Migración de ingesta, dentro de tu orquestador · Aldo Escobar">
+<meta property="og:description" content="Move Airbyte connections into native Airflow or orchestrator tasks you own. Validated table by table, cut over gradually, one platform instead of two." data-es-content="Pasá tus conexiones de Airbyte a tasks nativas de Airflow o de tu orquestador, con código propio. Validado tabla por tabla, con una migración gradual y una sola plataforma en vez de dos.">
 <meta property="og:image" content="https://aoelvp94.github.io/ingestion/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ingestion should be a workload your orchestrator runs, not a separate platform.">
+<meta property="og:image:alt" content="Ingestion should be a workload your orchestrator runs, not a separate platform." data-es-content="La ingesta debería ser una carga más de tu orquestador, no una plataforma aparte.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,7 +156,23 @@
   .calc .out strong { font-family: "JetBrains Mono", monospace; font-weight: 500; color: var(--accent); }
   .calc .fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
   @media (max-width: 600px) { .calc .fields { grid-template-columns: 1fr; } .calc { padding: 18px; } }
+  .lang-toggle {
+    --lang-line: var(--line); --lang-muted: var(--muted); --lang-ink: var(--text);
+    --lang-active: var(--accent); --lang-active-ink: var(--accent-ink);
+  }
+  nav .links { display: flex; align-items: center; }
+  nav .wrap { gap: 12px; }
+  .brand, nav .links a { white-space: nowrap; }
+  nav .links a { margin-left: 16px; }
+  @media (max-width: 760px) { nav .links a:not(:last-of-type) { display: none; } }
+  @media (max-width: 600px) {
+    nav .links a:last-of-type { display: inline; }
+    nav .links a { margin-left: 8px; white-space: nowrap; }
+    .brand { white-space: nowrap; }
+  }
 </style>
+<link rel="stylesheet" href="../i18n/lang.css">
+<script src="../i18n/lang.js"></script>
 </head>
 <body>
 
@@ -164,175 +180,178 @@
   <div class="wrap">
     <a class="brand" href="/">Aldo Escobar</a>
     <div class="links">
-      <a href="#how">How it works</a>
-      <a href="#validated">What's validated</a>
-      <a href="#costs">Costs</a>
-      <a href="#work">Work with me</a>
+      <a href="#how" data-es="Cómo funciona">How it works</a>
+      <a href="#validated" data-es="Qué está validado">What's validated</a>
+      <a href="#costs" data-es="Costos">Costs</a>
+      <a href="#work" data-es="Contacto">Work with me</a>
+      <span class="lang-toggle" role="group" aria-label="Language" data-needs-js hidden><button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-set-lang="es" lang="es" title="Español" aria-pressed="false">ES</button></span>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">Ingestion, inside your orchestrator</p>
-    <h1>Ingestion should be a workload your orchestrator runs, not a separate platform.</h1>
-    <p class="sub">I help teams move their Airbyte connections into native Apache Airflow tasks. A short, hands-on engagement: your data still lands where it does today, and there's one less platform to run.</p>
-    <a class="btn" href="#work">Talk to me about your setup</a>
-    <a class="btn ghost" href="#how">See how it works</a>
+    <p class="eyebrow" data-es="La ingesta, dentro de tu orquestador">Ingestion, inside your orchestrator</p>
+    <h1 data-es="La ingesta debería ser una carga más de tu orquestador, no una plataforma aparte.">Ingestion should be a workload your orchestrator runs, not a separate platform.</h1>
+    <p class="sub" data-es="Ayudo a equipos a pasar sus conexiones de Airbyte a tasks nativas de Apache Airflow. Es un trabajo corto y práctico: tus datos siguen llegando adonde llegan hoy y tenés una plataforma menos que operar.">I help teams move their Airbyte connections into native Apache Airflow tasks. A short, hands-on engagement: your data still lands where it does today, and there's one less platform to run.</p>
+    <a class="btn" href="#work" data-es="Contame sobre tu setup">Talk to me about your setup</a>
+    <a class="btn ghost" href="#how" data-es="Mirá cómo funciona">See how it works</a>
   </div>
 </header>
 
 <section id="problem">
   <div class="wrap">
-    <h2>Two systems where one would do</h2>
-    <p>A common setup looks like this: Airflow orchestrates everything, and next to it runs a second platform whose only job is moving data from sources into the warehouse or lake. Airflow triggers a sync, waits for it, and then carries on with the rest of the pipeline.</p>
-    <p>That works, but it means two systems. Two sets of upgrades, two security reviews, two places to look when something breaks at 3 a.m., and two line items on the infrastructure bill.</p>
-    <p>A separate platform is also one more thing that can go down, and one more place holding credentials to every source you sync. During Airbyte's <a href="https://airbyte.com/blog/what-happened-in-november">November 2026 incident</a>, Airbyte Cloud was offline for about two days, and some connectors only came back in December. For that time, ingestion was out of its customers' hands. When ingestion runs in the orchestrator you already operate and secure, recovery follows your own SLA and runbooks, not a vendor's.</p>
-    <p>Airflow can already launch pods and run Python. Extracting rows from Postgres and writing them to S3 is a workload it can run itself. That's the work I do: I move those connections into Airflow for you, so your team doesn't have to rewrite each one by hand.</p>
-    <p class="muted">This is about simplifying the architecture. Airbyte solved a real problem. But if you already run Airflow, you may not need a second platform to solve it.</p>
+    <h2 data-es="Dos sistemas donde alcanzaría con uno">Two systems where one would do</h2>
+    <p data-es="Un esquema habitual es este: Airflow orquesta todo y, al lado, corre una segunda plataforma cuyo único trabajo es mover datos desde los orígenes al warehouse o al lake. Airflow dispara un sync, espera a que termine y recién ahí sigue con el resto del pipeline.">A common setup looks like this: Airflow orchestrates everything, and next to it runs a second platform whose only job is moving data from sources into the warehouse or lake. Airflow triggers a sync, waits for it, and then carries on with the rest of the pipeline.</p>
+    <p data-es="Funciona, pero implica tener dos sistemas. Dos tandas de upgrades, dos revisiones de seguridad, dos lugares donde mirar cuando algo se rompe a las 3 de la mañana y dos ítems en la factura de infraestructura.">That works, but it means two systems. Two sets of upgrades, two security reviews, two places to look when something breaks at 3 a.m., and two line items on the infrastructure bill.</p>
+    <p data-es-html="Una plataforma aparte también es una cosa más que se puede caer y un lugar más que guarda credenciales de cada origen que sincronizás. Durante el &lt;a href=&quot;https://airbyte.com/blog/what-happened-in-november&quot;&gt;incidente de Airbyte de noviembre de 2026&lt;/a&gt;, Airbyte Cloud estuvo fuera de servicio unos dos días y algunos conectores recién volvieron en diciembre. En ese tiempo, la ingesta quedó fuera del control de sus clientes. Cuando la ingesta corre en el orquestador que ya operás y asegurás, la recuperación sigue tu propio SLA y tus runbooks, no los de un proveedor.">A separate platform is also one more thing that can go down, and one more place holding credentials to every source you sync. During Airbyte's <a href="https://airbyte.com/blog/what-happened-in-november">November 2026 incident</a>, Airbyte Cloud was offline for about two days, and some connectors only came back in December. For that time, ingestion was out of its customers' hands. When ingestion runs in the orchestrator you already operate and secure, recovery follows your own SLA and runbooks, not a vendor's.</p>
+    <p data-es="Airflow ya sabe lanzar pods y correr Python. Extraer filas de Postgres y escribirlas en S3 es un trabajo que puede hacer por sí mismo. De eso me ocupo yo: paso esas conexiones a Airflow por vos, para que tu equipo no tenga que reescribir cada una a mano.">Airflow can already launch pods and run Python. Extracting rows from Postgres and writing them to S3 is a workload it can run itself. That's the work I do: I move those connections into Airflow for you, so your team doesn't have to rewrite each one by hand.</p>
+    <p class="muted" data-es="Se trata de simplificar la arquitectura. Airbyte resolvió un problema real. Pero si ya usás Airflow, puede que no necesites una segunda plataforma para resolverlo.">This is about simplifying the architecture. Airbyte solved a real problem. But if you already run Airflow, you may not need a second platform to solve it.</p>
   </div>
 </section>
 
 <section id="how">
   <div class="wrap">
-    <h2>How the migration works</h2>
-    <p>I don't do a big-bang cutover. Airbyte keeps running until the data shows it's safe to turn it off.</p>
+    <h2 data-es="Cómo funciona la migración">How the migration works</h2>
+    <p data-es="No hago migraciones de golpe. Airbyte sigue funcionando hasta que los datos muestran que es seguro apagarlo.">I don't do a big-bang cutover. Airbyte keeps running until the data shows it's safe to turn it off.</p>
     <ol class="steps">
-      <li><strong>Inventory.</strong> I map your existing Airbyte connections, streams and sync modes, so we know exactly what's running and how each stream is synced.</li>
-      <li><strong>Generate native Airflow tasks.</strong> Each connection becomes plain Airflow code in your repository. Your team owns it and can read it. It's not a black box.</li>
-      <li><strong>Run side by side and validate.</strong> Both systems sync the same data. I compare the output table by table against what Airbyte produces.</li>
-      <li><strong>Cut over gradually.</strong> Once a table matches, it moves to Airflow. One table or one connection at a time, at whatever pace your team is comfortable with.</li>
-      <li><strong>Turn Airbyte off.</strong> When everything matches, the second platform goes away.</li>
+      <li data-es-html="&lt;strong&gt;Inventario.&lt;/strong&gt; Relevo tus conexiones, streams y modos de sync actuales en Airbyte, para saber exactamente qué está corriendo y cómo se sincroniza cada stream."><strong>Inventory.</strong> I map your existing Airbyte connections, streams and sync modes, so we know exactly what's running and how each stream is synced.</li>
+      <li data-es-html="&lt;strong&gt;Generar tasks nativas de Airflow.&lt;/strong&gt; Cada conexión pasa a ser código común de Airflow en tu repositorio. Es de tu equipo y lo pueden leer. No es una caja negra."><strong>Generate native Airflow tasks.</strong> Each connection becomes plain Airflow code in your repository. Your team owns it and can read it. It's not a black box.</li>
+      <li data-es-html="&lt;strong&gt;Correr en paralelo y validar.&lt;/strong&gt; Los dos sistemas sincronizan los mismos datos. Comparo el resultado tabla por tabla contra lo que produce Airbyte."><strong>Run side by side and validate.</strong> Both systems sync the same data. I compare the output table by table against what Airbyte produces.</li>
+      <li data-es-html="&lt;strong&gt;Migrar de a poco.&lt;/strong&gt; Cuando una tabla coincide, pasa a Airflow. Una tabla o una conexión por vez, al ritmo que le quede cómodo a tu equipo."><strong>Cut over gradually.</strong> Once a table matches, it moves to Airflow. One table or one connection at a time, at whatever pace your team is comfortable with.</li>
+      <li data-es-html="&lt;strong&gt;Apagar Airbyte.&lt;/strong&gt; Cuando todo coincide, la segunda plataforma desaparece."><strong>Turn Airbyte off.</strong> When everything matches, the second platform goes away.</li>
     </ol>
-    <p class="note">Observability stays in place the whole time. For every stream you see rows, bytes, cursor and window in the Airflow UI, next to the rest of your pipelines.</p>
-    <h3>After the migration: agents that keep it current</h3>
-    <p>Moving ingestion into Airflow means your team now owns that code, including keeping it up to date. Security fixes, Airflow upgrades and library updates don't stop arriving, and code that falls behind becomes its own risk.</p>
-    <p>So the handover includes a set of AI agents with skills written for your pipelines: how your syncs are built, how to upgrade them, and how to check that each stream still produces the same output after a change. Your team uses them to apply updates as they come, instead of putting them off. They prepare the change and run the checks. Your engineers review it and decide what gets merged.</p>
+    <p class="note" data-es="La observabilidad se mantiene todo el tiempo. Para cada stream ves filas, bytes, cursor y ventana en la UI de Airflow, junto al resto de tus pipelines.">Observability stays in place the whole time. For every stream you see rows, bytes, cursor and window in the Airflow UI, next to the rest of your pipelines.</p>
+    <h3 data-es="Después de la migración: agentes que lo mantienen al día">After the migration: agents that keep it current</h3>
+    <p data-es="Pasar la ingesta a Airflow significa que ese código ahora es de tu equipo, y también lo es mantenerlo al día. Los parches de seguridad, los upgrades de Airflow y las actualizaciones de librerías no dejan de llegar, y el código que se atrasa se vuelve un riesgo en sí mismo.">Moving ingestion into Airflow means your team now owns that code, including keeping it up to date. Security fixes, Airflow upgrades and library updates don't stop arriving, and code that falls behind becomes its own risk.</p>
+    <p data-es="Por eso la entrega incluye un conjunto de agentes de IA con skills escritas para tus pipelines: cómo están armados tus syncs, cómo actualizarlos y cómo verificar que cada stream siga produciendo el mismo resultado después de un cambio. Tu equipo los usa para aplicar las actualizaciones a medida que salen, en vez de postergarlas. Los agentes preparan el cambio y corren los chequeos. Tus ingenieros lo revisan y deciden qué se mergea.">So the handover includes a set of AI agents with skills written for your pipelines: how your syncs are built, how to upgrade them, and how to check that each stream still produces the same output after a change. Your team uses them to apply updates as they come, instead of putting them off. They prepare the change and run the checks. Your engineers review it and decide what gets merged.</p>
   </div>
 </section>
 
 <section id="validated">
   <div class="wrap">
-    <h2>What's validated today</h2>
-    <p>I'd rather show you exactly what I've tested than make broad promises. Here's where things stand:</p>
+    <h2 data-es="Qué está validado hoy">What's validated today</h2>
+    <p data-es="Prefiero mostrarte exactamente qué probé antes que hacer promesas generales. Así están las cosas:">I'd rather show you exactly what I've tested than make broad promises. Here's where things stand:</p>
     <ul class="facts">
-      <li>Tested against Airbyte's own connectors, comparing output directly.</li>
-      <li>Postgres and MySQL sources, into Postgres and S3 destinations.</li>
-      <li>Identical incremental syncs over 12 consecutive runs, cursor edge cases included.</li>
-      <li>Up to 10 million rows with bounded memory.</li>
+      <li data-es="Probado contra los conectores propios de Airbyte, comparando los resultados directamente.">Tested against Airbyte's own connectors, comparing output directly.</li>
+      <li data-es="Orígenes Postgres y MySQL, hacia destinos Postgres y S3.">Postgres and MySQL sources, into Postgres and S3 destinations.</li>
+      <li data-es="Syncs incrementales idénticos en 12 corridas consecutivas, incluidos casos borde del cursor.">Identical incremental syncs over 12 consecutive runs, cursor edge cases included.</li>
+      <li data-es="Hasta 10 millones de filas con memoria acotada.">Up to 10 million rows with bounded memory.</li>
     </ul>
 
-    <h3>A side-by-side run on my laptop</h3>
+    <h3 data-es="Una corrida en paralelo en mi notebook">A side-by-side run on my laptop</h3>
     <div class="bench">
       <div class="card">
-        <div class="label">Full load, 1,000,005 rows</div>
+        <div class="label" data-es="Carga completa, 1.000.005 filas">Full load, 1,000,005 rows</div>
         <div class="row"><span>Airbyte</span><strong>1m29s</strong></div>
-        <div class="row win"><span>Airflow task</span><strong>26s</strong></div>
+        <div class="row win"><span data-es="Task de Airflow">Airflow task</span><strong>26s</strong></div>
       </div>
       <div class="card">
-        <div class="label">Incremental, 5 new rows</div>
+        <div class="label" data-es="Incremental, 5 filas nuevas">Incremental, 5 new rows</div>
         <div class="row"><span>Airbyte</span><strong>57s</strong></div>
-        <div class="row win"><span>Airflow task</span><strong>8s</strong></div>
+        <div class="row win"><span data-es="Task de Airflow">Airflow task</span><strong>8s</strong></div>
       </div>
     </div>
-    <p>Most of that difference comes from the architecture. There's no extra platform in the middle, and data moves as Arrow through ADBC instead of being serialized and passed between services.</p>
-    <p class="muted">This is a local benchmark, not a guarantee. Your numbers will depend on your sources, network and infrastructure, which is exactly what the first part of an engagement measures.</p>
+    <p data-es="La mayor parte de esa diferencia viene de la arquitectura. No hay una plataforma extra en el medio, y los datos se mueven como Arrow a través de ADBC en vez de serializarse y pasarse entre servicios.">Most of that difference comes from the architecture. There's no extra platform in the middle, and data moves as Arrow through ADBC instead of being serialized and passed between services.</p>
+    <p class="muted" data-es="Esto es un benchmark local, no una garantía. Tus números van a depender de tus orígenes, tu red y tu infraestructura, que es justamente lo que se mide en la primera etapa del trabajo.">This is a local benchmark, not a guarantee. Your numbers will depend on your sources, network and infrastructure, which is exactly what the first part of an engagement measures.</p>
 
     <figure class="shot">
-      <a href="airbyte-timeline.png" target="_blank" rel="noopener"><img src="airbyte-timeline.png" width="1280" height="889" loading="lazy" alt="Airbyte connection timeline: a full sync of 1,000,005 records in 1m 29s, then an incremental sync of 5 records in 57s."></a>
-      <figcaption>The Airbyte timeline for the benchmark connection: full load, then a 5-row incremental.</figcaption>
+      <a href="airbyte-timeline.png" target="_blank" rel="noopener"><img src="airbyte-timeline.png" width="1280" height="889" loading="lazy" alt="Airbyte connection timeline: a full sync of 1,000,005 records in 1m 29s, then an incremental sync of 5 records in 57s." data-es-alt="Línea de tiempo de la conexión en Airbyte: un sync completo de 1.000.005 registros en 1 min 29 s y después un sync incremental de 5 registros en 57 s."></a>
+      <figcaption data-es="La línea de tiempo de Airbyte para la conexión del benchmark: carga completa y después un incremental de 5 filas.">The Airbyte timeline for the benchmark connection: full load, then a 5-row incremental.</figcaption>
     </figure>
     <figure class="shot">
-      <a href="airflow-syncs.png" target="_blank" rel="noopener"><img src="airflow-syncs.png" width="1280" height="889" loading="lazy" alt="Airflow Syncs view for the same stream: a full run of 1,000,005 records in 25.9s, then an incremental run of 5 records in 8.1s, with cursor and window per run."></a>
-      <figcaption>The same stream as an Airflow task, in the Syncs view: records, bytes, cursor and window for each run.</figcaption>
+      <a href="airflow-syncs.png" target="_blank" rel="noopener"><img src="airflow-syncs.png" width="1280" height="889" loading="lazy" alt="Airflow Syncs view for the same stream: a full run of 1,000,005 records in 25.9s, then an incremental run of 5 records in 8.1s, with cursor and window per run." data-es-alt="Vista Syncs de Airflow para el mismo stream: una corrida completa de 1.000.005 registros en 25,9 s y después una incremental de 5 registros en 8,1 s, con cursor y ventana por corrida."></a>
+      <figcaption data-es="El mismo stream como task de Airflow, en la vista Syncs: registros, bytes, cursor y ventana de cada corrida.">The same stream as an Airflow task, in the Syncs view: records, bytes, cursor and window for each run.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="costs">
   <div class="wrap">
-    <h2>Where the savings come from</h2>
-    <p>I won't quote a savings percentage before seeing your setup. Here's where the savings come from.</p>
-    <p><strong>The platform bill.</strong> The subscription or infrastructure for a second platform goes away. Your orchestrator takes on the work, and the assessment sizes that cost.</p>
-    <p><strong>Cloud spend.</strong> Faster jobs cost less to run and get data to your reports sooner.</p>
-    <p><strong>Your team's time.</strong> One platform to upgrade, secure and support instead of two.</p>
+    <h2 data-es="De dónde sale el ahorro">Where the savings come from</h2>
+    <p data-es="No voy a prometerte un porcentaje de ahorro antes de ver tu setup. Esto es de dónde sale el ahorro.">I won't quote a savings percentage before seeing your setup. Here's where the savings come from.</p>
+    <p data-es-html="&lt;strong&gt;La factura de la plataforma.&lt;/strong&gt; Desaparece la suscripción o la infraestructura de una segunda plataforma. Tu orquestador absorbe ese trabajo y el diagnóstico estima ese costo."><strong>The platform bill.</strong> The subscription or infrastructure for a second platform goes away. Your orchestrator takes on the work, and the assessment sizes that cost.</p>
+    <p data-es-html="&lt;strong&gt;Gasto en la nube.&lt;/strong&gt; Los jobs más rápidos cuestan menos y llevan los datos antes a tus reportes."><strong>Cloud spend.</strong> Faster jobs cost less to run and get data to your reports sooner.</p>
+    <p data-es-html="&lt;strong&gt;El tiempo de tu equipo.&lt;/strong&gt; Una sola plataforma para actualizar, asegurar y mantener en vez de dos."><strong>Your team's time.</strong> One platform to upgrade, secure and support instead of two.</p>
 
     <div class="calc" id="calc">
-      <h3 style="margin-top:0">Try it with your numbers</h3>
+      <h3 style="margin-top:0" data-es="Probalo con tus números">Try it with your numbers</h3>
       <div class="fields">
-        <div><label for="c-conn">Connections</label><input id="c-conn" type="number" min="0" inputmode="numeric" value="10"></div>
-        <div><label for="c-runs">Syncs per connection per day</label><input id="c-runs" type="number" min="0" inputmode="numeric" value="24"></div>
-        <div><label for="c-min">Average sync time today (minutes)</label><input id="c-min" type="number" min="0" step="0.5" inputmode="decimal" value="2"></div>
-        <div><label for="c-cost">Monthly ingestion platform bill (USD)</label><input id="c-cost" type="number" min="0" inputmode="numeric" value="1000"></div>
+        <div><label for="c-conn" data-es="Conexiones">Connections</label><input id="c-conn" type="number" min="0" inputmode="numeric" value="10"></div>
+        <div><label for="c-runs" data-es="Syncs por conexión por día">Syncs per connection per day</label><input id="c-runs" type="number" min="0" inputmode="numeric" value="24"></div>
+        <div><label for="c-min" data-es="Duración promedio de un sync hoy (minutos)">Average sync time today (minutes)</label><input id="c-min" type="number" min="0" step="0.5" inputmode="decimal" value="2"></div>
+        <div><label for="c-cost" data-es="Factura mensual de la plataforma de ingesta (USD)">Monthly ingestion platform bill (USD)</label><input id="c-cost" type="number" min="0" inputmode="numeric" value="1000"></div>
       </div>
-      <div class="out" aria-live="polite">
+      <div class="out" aria-live="polite" data-es-html="&lt;p&gt;Unas &lt;strong id=&quot;o-saved&quot;&gt;-&lt;/strong&gt; horas menos de sync por mes y &lt;strong id=&quot;o-cost&quot;&gt;-&lt;/strong&gt; menos por mes en la factura de la plataforma.&lt;/p&gt;">
         <p>About <strong id="o-saved">-</strong> fewer hours of sync time a month, and <strong id="o-cost">-</strong> a month off the platform bill.</p>
       </div>
-      <p class="fine">Example values. Based on my local benchmark, not a quote. It runs in your browser and sends nothing.</p>
+      <p class="fine" data-es="Valores de ejemplo. Basado en mi benchmark local; no es una cotización. Corre en tu navegador y no envía nada.">Example values. Based on my local benchmark, not a quote. It runs in your browser and sends nothing.</p>
     </div>
   </div>
 </section>
 
 <section id="next">
   <div class="wrap">
-    <h2>Not only Airflow</h2>
-    <p>Airflow is where everything on this page was validated, but the approach isn't tied to it. If your team runs Dagster, Prefect or Argo, I can do the same migration there, and you get the same outcome: one platform instead of two.</p>
-    <p>On the destination side, the next ones I'm working on are BigQuery, Snowflake and Databricks.</p>
+    <h2 data-es="No solo Airflow">Not only Airflow</h2>
+    <p data-es="Todo lo que aparece en esta página se validó en Airflow, pero el enfoque no depende de él. Si tu equipo usa Dagster, Prefect o Argo, puedo hacer la misma migración ahí y el resultado es el mismo: una plataforma en vez de dos.">Airflow is where everything on this page was validated, but the approach isn't tied to it. If your team runs Dagster, Prefect or Argo, I can do the same migration there, and you get the same outcome: one platform instead of two.</p>
+    <p data-es="Del lado de los destinos, los próximos en los que estoy trabajando son BigQuery, Snowflake y Databricks.">On the destination side, the next ones I'm working on are BigQuery, Snowflake and Databricks.</p>
   </div>
 </section>
 
 <section id="work">
   <div class="wrap">
-    <h2>Work with me</h2>
-    <p>This is a consulting service, kept deliberately simple. No long sales process and no platform to buy. We talk, I look at your setup, we agree on a first set of tables, and I get to work with your team.</p>
+    <h2 data-es="Trabajá conmigo">Work with me</h2>
+    <p data-es="Es un servicio de consultoría, simple a propósito. Sin un proceso de venta largo y sin ninguna plataforma que comprar. Hablamos, miro tu setup, acordamos un primer grupo de tablas y me pongo a trabajar con tu equipo.">This is a consulting service, kept deliberately simple. No long sales process and no platform to buy. We talk, I look at your setup, we agree on a first set of tables, and I get to work with your team.</p>
     <div class="pilot">
       <dl>
-        <dt>Who it's for</dt>
-        <dd>Teams running Airbyte alongside Airflow who would rather maintain one platform than two.</dd>
-        <dt>What you get</dt>
-        <dd>An assessment of your current setup and the potential savings, followed by a guided migration of a first set of tables. I do the work with your team, and you end up with code you own, plus the agents and skills to maintain and upgrade it.</dd>
-        <dt>What I ask in return</dt>
-        <dd>Honest feedback. I'm taking on a few teams early, and what works or doesn't for your setup shapes what I support next.</dd>
+        <dt data-es="Para quién es">Who it's for</dt>
+        <dd data-es="Equipos que usan Airbyte junto con Airflow y prefieren mantener una plataforma en vez de dos.">Teams running Airbyte alongside Airflow who would rather maintain one platform than two.</dd>
+        <dt data-es="Qué te llevás">What you get</dt>
+        <dd data-es="Un diagnóstico de tu setup actual y del ahorro potencial, seguido de una migración guiada de un primer grupo de tablas. Hago el trabajo con tu equipo y te quedás con código propio, más los agentes y skills para mantenerlo y actualizarlo.">An assessment of your current setup and the potential savings, followed by a guided migration of a first set of tables. I do the work with your team, and you end up with code you own, plus the agents and skills to maintain and upgrade it.</dd>
+        <dt data-es="Qué pido a cambio">What I ask in return</dt>
+        <dd data-es="Feedback honesto. Estoy sumando unos pocos equipos en esta etapa inicial, y lo que funcione o no en tu setup define qué voy a soportar después.">Honest feedback. I'm taking on a few teams early, and what works or doesn't for your setup shapes what I support next.</dd>
       </dl>
       <div class="cta-row">
-        <a class="btn" href="https://www.linkedin.com/in/aldo-escobar-810a0598/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-        <span class="alt">Tell me a bit about your setup: how many Airbyte connections you run, and where they land.</span>
+        <a class="btn" href="https://www.linkedin.com/in/aldo-escobar-810a0598/" target="_blank" rel="noopener" data-es="Escribime por LinkedIn">Message me on LinkedIn</a>
+        <span class="alt" data-es="Contame un poco sobre tu setup: cuántas conexiones de Airbyte tenés y adónde van los datos.">Tell me a bit about your setup: how many Airbyte connections you run, and where they land.</span>
       </div>
-      <p class="about">A bit about me: I'm a data engineer based in Mar del Plata, Argentina. Most of my work has been migrating teams from other orchestrators to Airflow, from AutoSys and Control-M to Automic and Matillion, mostly for US clients. I've also migrated warehouses (Snowflake to Databricks, Teradata and SQL Server to Athena) and moved transformation logic out of Metabase queries and Python scripts into dbt models. I'm an Astronomer Champion and hold all of Astronomer's certifications: Apache Airflow Fundamentals, DAG Authoring and AI Orchestration Fundamentals.</p>
+      <p class="about" data-es="Un poco sobre mí: soy ingeniero de datos y vivo en Mar del Plata, Argentina. La mayor parte de mi trabajo fue migrar equipos de otros orquestadores a Airflow, desde AutoSys y Control-M hasta Automic y Matillion, sobre todo para clientes de Estados Unidos. También migré warehouses (de Snowflake a Databricks, y de Teradata y SQL Server a Athena) y pasé lógica de transformación de consultas de Metabase y scripts de Python a modelos de dbt. Soy Astronomer Champion y tengo todas las certificaciones de Astronomer: Apache Airflow Fundamentals, DAG Authoring y AI Orchestration Fundamentals.">A bit about me: I'm a data engineer based in Mar del Plata, Argentina. Most of my work has been migrating teams from other orchestrators to Airflow, from AutoSys and Control-M to Automic and Matillion, mostly for US clients. I've also migrated warehouses (Snowflake to Databricks, Teradata and SQL Server to Athena) and moved transformation logic out of Metabase queries and Python scripts into dbt models. I'm an Astronomer Champion and hold all of Astronomer's certifications: Apache Airflow Fundamentals, DAG Authoring and AI Orchestration Fundamentals.</p>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <h2>FAQ</h2>
-    <h3>Do I own the code?</h3>
-    <p>Yes. The migration produces native Airflow tasks that live in your repository. Your team can read them, review them and change them like any other DAG.</p>
-    <h3>Who keeps the code up to date after the migration?</h3>
-    <p>Your team, with help. Along with the code, you get AI agents with skills for your setup that handle the routine part of upgrades and security updates and check the results stream by stream. Nothing is merged without your engineers reviewing it.</p>
-    <h3>Can I migrate gradually?</h3>
-    <p>Yes, that's the default. Airbyte keeps running while we move one table or connection at a time, and nothing is cut over until its output matches.</p>
-    <h3>What if a connector isn't supported yet?</h3>
-    <p>That connection stays on Airbyte while everything else moves. Tell me which connectors you depend on. It directly shapes what I prioritize next.</p>
-    <h3>Is this open source?</h3>
-    <p>No. This is a consulting service: I run the assessment and the migration with your team. What you keep is the Airflow code in your repository, and that's yours.</p>
+    <h2 data-es="Preguntas frecuentes">FAQ</h2>
+    <h3 data-es="¿El código es mío?">Do I own the code?</h3>
+    <p data-es="Sí. La migración genera tasks nativas de Airflow que viven en tu repositorio. Tu equipo puede leerlas, revisarlas y cambiarlas como cualquier otro DAG.">Yes. The migration produces native Airflow tasks that live in your repository. Your team can read them, review them and change them like any other DAG.</p>
+    <h3 data-es="¿Quién mantiene el código al día después de la migración?">Who keeps the code up to date after the migration?</h3>
+    <p data-es="Tu equipo, con ayuda. Junto con el código recibís agentes de IA con skills para tu setup, que se encargan de la parte rutinaria de los upgrades y las actualizaciones de seguridad y verifican los resultados stream por stream. No se mergea nada sin que tus ingenieros lo revisen.">Your team, with help. Along with the code, you get AI agents with skills for your setup that handle the routine part of upgrades and security updates and check the results stream by stream. Nothing is merged without your engineers reviewing it.</p>
+    <h3 data-es="¿Puedo migrar de a poco?">Can I migrate gradually?</h3>
+    <p data-es="Sí, esa es la forma habitual. Airbyte sigue funcionando mientras movemos una tabla o una conexión por vez, y nada se migra hasta que su resultado coincide.">Yes, that's the default. Airbyte keeps running while we move one table or connection at a time, and nothing is cut over until its output matches.</p>
+    <h3 data-es="¿Y si un conector todavía no está soportado?">What if a connector isn't supported yet?</h3>
+    <p data-es="Esa conexión queda en Airbyte mientras se mueve todo lo demás. Contame de qué conectores dependés. Eso define directamente qué priorizo después.">That connection stays on Airbyte while everything else moves. Tell me which connectors you depend on. It directly shapes what I prioritize next.</p>
+    <h3 data-es="¿Esto es open source?">Is this open source?</h3>
+    <p data-es="No. Es un servicio de consultoría: hago el diagnóstico y la migración con tu equipo. Lo que te queda es el código de Airflow en tu repositorio, y ese código es tuyo.">No. This is a consulting service: I run the assessment and the migration with your team. What you keep is the Airflow code in your repository, and that's yours.</p>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Apache Airflow and Airbyte are trademarks of their respective owners. This service is not affiliated with either project.</div>
+  <div class="wrap" data-es="Apache Airflow y Airbyte son marcas de sus respectivos dueños. Este servicio no está afiliado a ninguno de los dos proyectos.">Apache Airflow and Airbyte are trademarks of their respective owners. This service is not affiliated with either project.</div>
 </footer>
 
 <script>
 (function () {
-  var fmt = function (n) { return n.toLocaleString("en-US", { maximumFractionDigits: 0 }); };
+  var isEs = function () { return window.siteLang && window.siteLang.get() === "es"; };
+  var fmt = function (n) { return n.toLocaleString(isEs() ? "es-AR" : "en-US", { maximumFractionDigits: 0 }); };
   function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
   function update() {
     var hours = num("c-conn") * num("c-runs") * 30 * num("c-min") / 60;
-    document.getElementById("o-saved").textContent = fmt(hours * (1 - 26 / 89)) + " to " + fmt(hours * (1 - 8 / 57));
-    document.getElementById("o-cost").textContent = "$" + fmt(num("c-cost"));
+    document.getElementById("o-saved").textContent = fmt(hours * (1 - 26 / 89)) + (isEs() ? " a " : " to ") + fmt(hours * (1 - 8 / 57));
+    document.getElementById("o-cost").textContent = (isEs() ? "USD " : "$") + fmt(num("c-cost"));
   }
   ["c-conn", "c-runs", "c-min", "c-cost"].forEach(function (id) { document.getElementById(id).addEventListener("input", update); });
+  document.addEventListener("site-lang-change", update);
   update();
 })();
 </script>
