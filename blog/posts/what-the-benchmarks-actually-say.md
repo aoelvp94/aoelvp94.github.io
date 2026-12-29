@@ -60,7 +60,7 @@ note: dbt-adbc-ingestion-bench, results/BENCH.md, November 10, 2026
 
 ## What the numbers have in common
 
-The biggest differences show up when the row path builds Python objects for every row, like `executemany`, `dbt seed` or `fetchall()` followed by a result set built row by row. When the data stays in Arrow from the driver to the next step, those paths get much shorter.
+The biggest differences show up when the row path builds Python objects for every row, like `executemany`, `dbt seed` or `fetchall()` followed by a result set built row by row. When the data stays in Arrow from the driver to the next step, those paths get much shorter. Type mapping is where Arrow paths usually need care, which is why so much review time went into parity tests [17].
 
 The gains get smaller when something after the fetch goes back to rows. In Superset, SQL Lab spends much of its time turning rows into JSON for the browser, so the flag-on speedup there was 1.5× at 100,000 rows [6]. In DBeaver, the plugin turns Arrow into Java objects for the grid, and on narrow numeric tables DuckDB's JDBC driver already reads in blocks, so the two end up close [8].
 
@@ -82,9 +82,10 @@ If you use any of these tools, the most useful thing is to try the change on you
 
 - Run the benchmarks in the demo repos and post your numbers. Each README has the commands.
 - Review the open PRs, especially type parity on the databases you use. Edge cases in types are where most of the review time went.
+- Report results or examples on the databases you use, not only patches [17].
 - If you maintain a driver or a tool that reads query results, check whether results pass through Python or Java rows on the way, and whether Arrow can carry them further.
 
-The idea I started with still holds: each community can reuse what the others learn about ADBC and Arrow, and the drivers, type mappings and benchmarks only need to be figured out once.
+The idea I started with still holds: each community can reuse what the others learn about ADBC and Arrow, and the drivers, type mappings and benchmarks only need to be figured out once. Two years ago the open question was whether tools like Airflow and dbt would adopt ADBC at all [17]; now the question is whether each tool actually uses it end to end.
 
 ## References
 
@@ -104,3 +105,4 @@ The idea I started with still holds: each community can reuse what the others le
 - [14] [ploomber/jupysql#1083: Add Arrow-native results for ADBC DBAPI connections](https://github.com/ploomber/jupysql/issues/1083).
 - [15] [ploomber/jupysql#1084: Read ADBC DBAPI results as Arrow record batches](https://github.com/ploomber/jupysql/pull/1084).
 - [16] [aoelvp94/dbeaver-adbc-demo](https://github.com/aoelvp94/dbeaver-adbc-demo) — prototype DBeaver plugin for ADBC.
+- [17] Matthew Topol, *In-Memory Analytics with Apache Arrow*, 2nd ed., Packt, 2024, ch. 8, p. 287; ch. 11–12, pp. 337, 369.

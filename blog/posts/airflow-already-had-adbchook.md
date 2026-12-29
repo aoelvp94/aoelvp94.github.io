@@ -14,9 +14,9 @@ Airflow ships `AdbcHook` in its apache-arrow provider, so when I started looking
 
 ## What insert_rows was doing
 
-`AdbcHook.insert_rows` built an Arrow `RecordBatch` for each `commit_every` chunk, and then bound it with `cursor.executemany`. Several ADBC drivers run a bound stream once per row, so the data went into Arrow and straight back out as rows. There was a `fast_executemany` flag, but it only set `cursor.fast_executemany` inside `suppress(AttributeError)`, which did nothing [1].
+`AdbcHook.insert_rows` built an Arrow `RecordBatch` for each `commit_every` chunk, and then bound it with `cursor.executemany`. Several ADBC drivers run a bound stream once per row, so the data went into Arrow and straight back out as rows. That bind-insert loop is exactly the overhead bulk ingest exists to avoid, so the hook was paying for the Arrow conversion and still binding row by row [7]. There was a `fast_executemany` flag, but it only set `cursor.fast_executemany` inside `suppress(AttributeError)`, which did nothing [1].
 
-The fix in [apache/airflow#76363](https://github.com/apache/airflow/pull/76363) sends that flag to `cursor.adbc_ingest` in append mode and makes `fast_executemany` the default. `executemany` stays available with `fast_executemany=False`, and `replace=True` still binds, because bulk ingest can't carry the dialect's conflict clause [1]. It was merged on November 3, 2026, and released in apache-airflow-providers-apache-arrow 0.2.0 on November 9 [2].
+The fix in [apache/airflow#76363](https://github.com/apache/airflow/pull/76363) sends that flag to `cursor.adbc_ingest` in append mode and makes `fast_executemany` the default. `executemany` stays available with `fast_executemany=False`, and `replace=True` still binds, because bulk ingest can't carry the dialect's conflict clause — and Airflow's `replace` means upsert-style row replacement, not ADBC's replace mode that drops and recreates the table [1][7]. It was merged on November 3, 2026, and released in apache-airflow-providers-apache-arrow 0.2.0 on November 9 [2].
 
 The PR measured 1M rows with 4 columns against PostgreSQL 16 [1]:
 
@@ -66,7 +66,7 @@ At the hook level, the same repo compares bulk insert and bulk select on Postgre
 
 ## Memory stays tied to the batch
 
-In [airflow-generic-transfer-contract-demo](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo), my prototype of one generic transfer operator built on hook contracts, I checked whether Arrow batches fit that contract. With 1,000,000 rows, Arrow end to end took 0.543 s, and peak memory went from 79.7 MB before the transfer to 94.5 MB after. Turning the same Arrow data into rows and then writing it took 0.549 s, with memory going from 79.8 MB to 344.1 MB [6]. `GenericRecordTransfer` streamed the batches without knowing they were Arrow [6].
+In [airflow-generic-transfer-contract-demo](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo), my prototype of one generic transfer operator built on hook contracts, I checked whether Arrow batches fit that contract. With 1,000,000 rows, Arrow end to end took 0.543 s, and peak memory went from 79.7 MB before the transfer to 94.5 MB after. Turning the same Arrow data into rows and then writing it took 0.549 s, with memory going from 79.8 MB to 344.1 MB [6]. `GenericRecordTransfer` streamed the batches without knowing they were Arrow [6]. With batches streaming through, memory follows the batch size, not the table size [7].
 
 ## What I'd like to see next
 
@@ -84,3 +84,4 @@ Next: [From rows to Arrow on the way out: Superset, JupySQL and DBeaver](from-ro
 - [4] [AdbcHook source, apache/airflow](https://github.com/apache/airflow/blob/main/providers/apache/arrow/src/airflow/providers/apache/arrow/hooks/adbc.py) — `insert_rows` converts rows to `RecordBatch` objects and loads them with bulk ingest by default.
 - [5] [aoelvp94/airflow-adbc-vs-odbc-bench README](https://github.com/aoelvp94/airflow-adbc-vs-odbc-bench) — operator matrix and Phase-2 timings measured November 3, 2026, and [BENCHMARK.md](https://github.com/aoelvp94/airflow-adbc-vs-odbc-bench/blob/main/BENCHMARK.md).
 - [6] [aoelvp94/airflow-generic-transfer-contract-demo](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo) — README, "Arrow/ADBC fit check", and [benchmarks/results/BENCH_ADBC.md](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo/blob/main/benchmarks/results/BENCH_ADBC.md), captured November 19, 2026.
+- [7] Matthew Topol, *In-Memory Analytics with Apache Arrow*, 2nd ed., Packt, 2024, ch. 8, pp. 276, 288–289.

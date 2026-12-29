@@ -14,9 +14,9 @@ Airflow trae `AdbcHook` en su provider apache-arrow, así que cuando empecé a m
 
 ## Qué hacía insert_rows
 
-`AdbcHook.insert_rows` armaba un `RecordBatch` de Arrow por cada chunk de `commit_every`, y después lo bindeaba con `cursor.executemany`. Varios drivers ADBC ejecutan un stream bindeado una vez por fila, así que los datos entraban a Arrow y salían enseguida como filas. Había un flag `fast_executemany`, pero solo seteaba `cursor.fast_executemany` dentro de `suppress(AttributeError)`, que no hacía nada [1].
+`AdbcHook.insert_rows` armaba un `RecordBatch` de Arrow por cada chunk de `commit_every`, y después lo bindeaba con `cursor.executemany`. Varios drivers ADBC ejecutan un stream bindeado una vez por fila, así que los datos entraban a Arrow y salían enseguida como filas. Ese loop de bind-insert es justo el overhead que la carga masiva existe para evitar, así que el hook pagaba la conversión a Arrow y seguía bindeando fila por fila [7]. Había un flag `fast_executemany`, pero solo seteaba `cursor.fast_executemany` dentro de `suppress(AttributeError)`, que no hacía nada [1].
 
-El arreglo en [apache/airflow#76363](https://github.com/apache/airflow/pull/76363) manda ese flag a `cursor.adbc_ingest` en modo append y hace que `fast_executemany` sea el default. `executemany` sigue disponible con `fast_executemany=False`, y `replace=True` sigue bindeando, porque la carga masiva no puede llevar la cláusula de conflicto del dialecto [1]. Se mergeó el 3 de noviembre de 2026 y salió en apache-airflow-providers-apache-arrow 0.2.0 el 9 de noviembre [2].
+El arreglo en [apache/airflow#76363](https://github.com/apache/airflow/pull/76363) manda ese flag a `cursor.adbc_ingest` en modo append y hace que `fast_executemany` sea el default. `executemany` sigue disponible con `fast_executemany=False`, y `replace=True` sigue bindeando, porque la carga masiva no puede llevar la cláusula de conflicto del dialecto — y el `replace` de Airflow significa reemplazo de filas tipo upsert, no el modo replace de ADBC que dropea y recrea la tabla [1][7]. Se mergeó el 3 de noviembre de 2026 y salió en apache-airflow-providers-apache-arrow 0.2.0 el 9 de noviembre [2].
 
 El PR midió 1M de filas con 4 columnas contra PostgreSQL 16 [1]:
 
@@ -66,7 +66,7 @@ A nivel hook, el mismo repo compara inserciones y lecturas masivas en Postgres: 
 
 ## La memoria queda atada al batch
 
-En [airflow-generic-transfer-contract-demo](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo), mi prototipo de un operador de transferencia genérico armado sobre contratos de hooks, chequeé si los batches de Arrow encajaban en ese contrato. Con 1,000,000 de filas, Arrow de punta a punta tardó 0.543 s, y el pico de memoria pasó de 79.7 MB antes de la transferencia a 94.5 MB después. Convertir esos mismos datos Arrow a filas y después escribirlos tardó 0.549 s, con la memoria pasando de 79.8 MB a 344.1 MB [6]. `GenericRecordTransfer` pasó los batches en streaming sin saber que eran Arrow [6].
+En [airflow-generic-transfer-contract-demo](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo), mi prototipo de un operador de transferencia genérico armado sobre contratos de hooks, chequeé si los batches de Arrow encajaban en ese contrato. Con 1,000,000 de filas, Arrow de punta a punta tardó 0.543 s, y el pico de memoria pasó de 79.7 MB antes de la transferencia a 94.5 MB después. Convertir esos mismos datos Arrow a filas y después escribirlos tardó 0.549 s, con la memoria pasando de 79.8 MB a 344.1 MB [6]. `GenericRecordTransfer` pasó los batches en streaming sin saber que eran Arrow [6]. Con los batches pasando en streaming, la memoria sigue el tamaño del batch, no el de la tabla [7].
 
 ## Lo que me gustaría ver después
 
@@ -84,3 +84,4 @@ Sigue: [De filas a Arrow al leer: Superset, JupySQL y DBeaver](de-filas-a-arrow-
 - [4] [Código de AdbcHook, apache/airflow](https://github.com/apache/airflow/blob/main/providers/apache/arrow/src/airflow/providers/apache/arrow/hooks/adbc.py) — `insert_rows` convierte las filas en `RecordBatch` y las carga con la carga masiva por default.
 - [5] [README de aoelvp94/airflow-adbc-vs-odbc-bench](https://github.com/aoelvp94/airflow-adbc-vs-odbc-bench) — matriz de operadores y tiempos de la Fase 2 medidos el 3 de noviembre de 2026, y [BENCHMARK.md](https://github.com/aoelvp94/airflow-adbc-vs-odbc-bench/blob/main/BENCHMARK.md).
 - [6] [aoelvp94/airflow-generic-transfer-contract-demo](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo) — README, "Arrow/ADBC fit check", y [benchmarks/results/BENCH_ADBC.md](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo/blob/main/benchmarks/results/BENCH_ADBC.md), capturado el 19 de noviembre de 2026.
+- [7] Matthew Topol, *In-Memory Analytics with Apache Arrow*, 2nd ed., Packt, 2024, cap. 8, pp. 276, 288–289.
