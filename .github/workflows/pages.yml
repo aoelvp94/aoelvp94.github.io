@@ -30,10 +30,12 @@ jobs:
       - name: Compile the CV
         run: tectonic cv.tex
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install blog dependencies
-        run: |
-          python3 -m venv /tmp/blog-venv
-          /tmp/blog-venv/bin/pip install -r blog/requirements.txt
+        run: python3 -m pip install -r blog/requirements.txt
 
       - name: Assemble the site
         run: |
@@ -56,7 +58,7 @@ jobs:
           cp cv.pdf site/
           cp -r travel site/
           cp -r argentina site/
-          /tmp/blog-venv/bin/python blog/gen.py --out site/blog
+          python3 blog/gen.py --out site/blog
           cp -r ingestion site/
           cp -r i18n site/
           test -f site/argentina/index.html
