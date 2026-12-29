@@ -1,0 +1,8 @@
+# Optional details for each series. Posts join a series with `series: <key>`.
+ingestion-pods:
+  en:
+    title: Ingestion as pods of your orchestrator
+    description: Architecture and costs, failure modes inside the pod, and how to migrate without reloading everything.
+  es:
+    title: La ingesta como pods de tu orquestador
+    description: Arquitectura y costos, fallas adentro del pod, y cómo migrar sin recargar todo.
