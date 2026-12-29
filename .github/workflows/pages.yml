@@ -30,6 +30,11 @@ jobs:
       - name: Compile the CV
         run: tectonic cv.tex
 
+      - name: Install blog dependencies
+        run: |
+          python3 -m venv /tmp/blog-venv
+          /tmp/blog-venv/bin/pip install -r blog/requirements.txt
+
       - name: Assemble the site
         run: |
           sudo apt-get update
@@ -51,12 +56,13 @@ jobs:
           cp cv.pdf site/
           cp -r travel site/
           cp -r argentina site/
-          cp -r blog site/
+          /tmp/blog-venv/bin/python blog/gen.py --out site/blog
           cp -r ingestion site/
           cp -r i18n site/
           test -f site/argentina/index.html
           test -f site/argentina/es/index.html
           test -f site/i18n/lang.js
+          test -f site/blog/index.html
           test -f site/ingestion/index.html
 
       - uses: actions/upload-pages-artifact@v3
