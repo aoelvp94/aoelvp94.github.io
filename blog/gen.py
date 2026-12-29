@@ -3,6 +3,7 @@
 
     python3 blog/gen.py                 # writes _site/blog
     python3 blog/gen.py --drafts        # include drafts, for local preview
+    python3 blog/gen.py --include-drafts  # alias of --drafts
 """
 from __future__ import annotations
 
@@ -703,7 +704,7 @@ def main():
     ap = argparse.ArgumentParser(description="Build the blog.")
     ap.add_argument("--out", type=Path, default=ROOT.parent / "_site" / "blog")
     ap.add_argument("--posts", type=Path, default=ROOT / "posts")
-    ap.add_argument("--drafts", action="store_true", help="include drafts (local preview only)")
+    ap.add_argument("--drafts", "--include-drafts", action="store_true", help="include drafts (local preview only)")
     args = ap.parse_args()
     try:
         n = build(args.out, args.posts, args.drafts)

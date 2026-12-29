@@ -6,3 +6,12 @@ ingestion-pods:
   es:
     title: La ingesta como pods de tu orquestador
     description: Arquitectura y costos, fallas adentro del pod, y cómo migrar sin recargar todo.
+
+"The ADBC revolution, one tool at a time":
+  en:
+    title: The ADBC revolution, one tool at a time
+    description: From the ecosystem case for Arrow to Airflow, Superset, JupySQL, DBeaver, and what the benchmarks say.
+"La revolución ADBC, herramienta por herramienta":
+  es:
+    title: La revolución ADBC, herramienta por herramienta
+    description: Del caso de Arrow en el ecosistema a Airflow, Superset, JupySQL, DBeaver, y lo que dicen los benchmarks.

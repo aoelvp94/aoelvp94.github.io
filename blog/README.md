@@ -60,7 +60,7 @@ note: Optional footnote
 
 ```sh
 pip install -r blog/requirements.txt
-python3 blog/gen.py --drafts          # drop --drafts to see only published posts
+python3 blog/gen.py --drafts   # or --include-drafts          # drop --drafts to see only published posts
 ln -sfn "$PWD/i18n" _site/i18n
 python3 -m http.server 8000 -d _site  # open http://localhost:8000/blog/
 ```
