@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qué tiene que hacer un pod para reemplazar un sync — Aldo Escobar</title>
+  <link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+  <header>
+    <strong><a href="../../">Aldo Escobar</a></strong>
+    <nav>
+      <a href="../../">CV</a>
+      <a href="../../travel/">Travel</a>
+      <a href="../../argentina/">Argentina</a>
+      <a href="../" class="active">Blog</a>
+      <a href="https://github.com/aoelvp94">GitHub</a>
+    </nav>
+  </header>
+  <article>
+    <div class="top-bar">
+      <a href="../" class="back">← Volver al blog</a>
+      <div class="badges">
+        <a href="../what-a-pod-has-to-do-to-replace-a-sync/" class="lang-switch">Read in English</a>
+      </div>
+    </div>
+    <div class="date">29 de diciembre, 2026 · La ingesta como pods de tu orquestador</div>
+    <h1>Qué tiene que hacer un pod para reemplazar un sync</h1>
+    <aside class="series-box" aria-label="La ingesta como pods de tu orquestador">
+      <p><strong>Serie: La ingesta como pods de tu orquestador</strong></p>
+      <ul>
+        <li><a href="../tu-orquestador-ya-sabe-lanzar-pods/">Tu orquestador ya sabe lanzar pods</a></li>
+        <li><strong>Qué tiene que hacer un pod para reemplazar un sync</strong> <em>(esta nota)</em></li>
+        <li><a href="../como-mudarse-sin-recargar-todo/">De una plataforma de ingesta a pods en tu orquestador: cómo migrar sin recargar todo</a></li>
+      </ul>
+    </aside>
+    <div class="content">
+<p>La primera versión de un sync en un pod la escribís en una tarde: un <code>SELECT</code> en el origen, un <code>INSERT</code> en el destino y listo. Anda bárbaro hasta el día en que el pod se cae a mitad de camino.</p>
+<p>Para que un sync incremental sirva de verdad, después de cualquier corte la tabla tiene que quedar exactamente igual que si no hubiera pasado nada. <em>(Si querés leer primero por qué me puse a probar esto, está en <a href="../tu-orquestador-ya-sabe-lanzar-pods/">Tu orquestador ya sabe lanzar pods</a>.)</em></p>
+<h2>El orden importa</h2>
+<p>Cada corrida tiene que respetar tres pasos en este orden:</p>
+<ol>
+<li>Leer el estado anterior para saber hasta dónde llegó el último sync (por ejemplo, el último <code>updated_at</code>).</li>
+<li>Leer desde ese punto y escribir los datos en el destino.</li>
+<li>Guardar el estado nuevo, recién cuando los datos ya quedaron publicados.</li>
+</ol>
+<p>Como el pod desaparece apenas termina, no puede guardar nada adentro. El cursor tiene que vivir afuera, ya sea en una tabla chica de tu base o en el store de estado del orquestador (en Airflow 3.4 lo guardé en el estado de los <em>assets</em>).</p>
+<p>Si das vuelta los pasos 2 y 3, perdés filas sin que nadie se entere. Si guardás el cursor antes de publicar y el pod muere en el medio, esas filas no vuelven más y la corrida siguiente termina en verde como si todo estuviera bien.</p>
+<h2>Que nadie vea una tabla a medias</h2>
+<p>Para evitar lecturas a medio cargar, las filas entran primero en una tabla de staging y recién cuando están todas se publican en la tabla final dentro de una sola transacción. Si el pod se cae mientras copia, cualquiera que consulte la tabla sigue viendo la versión anterior.</p>
+<p>Acá me comí dos bugs bien concretos antes de dejarlo prolijo:</p>
+<ul>
+<li>Al principio usaba una tabla de staging fija por stream. Cuando se cayó una corrida, se cayó también la siguiente y alguien relanzó la primera, esa primera terminó publicando lo que había dejado a medias la segunda y se perdieron filas. La tabla de staging tiene que ser única por corrida.</li>
+<li>El otro fue con el cursor: si alguien relanzaba una corrida vieja, pisaba el cursor nuevo con uno anterior y el sync siguiente volvía a leer datos que ya estaban cargados. El cursor nunca puede retroceder.</li>
+</ul>
+<h2>El hueco entre publicar y guardar el cursor</h2>
+<p>Por más prolijo que seas, entre hacer commit en la tabla final y guardar el cursor nuevo siempre queda una ventanita mínima.</p>
+<p>En un reintento de la misma corrida eso se puede tapar: antes de publicar, la task anota afuera (en un checkpoint de esa corrida) qué tabla de staging está por promover. Si muere y Airflow la reintenta, el reintento ve ese checkpoint y termina esa carga en lugar de arrancar otra desde cero.</p>
+<p>Si se agotaron los reintentos y arranca una corrida nueva, vuelve a leer desde el último cursor guardado. Con deduplicación no se nota; en modo <em>append</em> quedan filas duplicadas. Es la misma garantía <em>at-least-once</em> que tiene Airbyte.</p>
+<h2>Que la memoria no crezca con la tabla</h2>
+<p>Al pod le ponés un límite de memoria antes de saber cuánto va a crecer la tabla en seis meses. Si cargás el resultado entero en RAM antes de escribir, el día que la tabla crezca el pod muere por OOM. No queda otra que leer y escribir en streaming.</p>
+<p>Midiendo el proceso de copia de Postgres a Postgres con <code>COPY</code>, el pico de memoria dio 156 MB con un millón de filas y 155 MB con cinco millones: la memoria en tránsito queda plana sin importar el tamaño de la tabla.</p>
+<h2>Romperlo a propósito para ver qué pasa</h2>
+<p>Lo que más bugs sacó a la luz no fue revisar el código sino armar un script que corriera el sync y lo matara a propósito en cada punto posible (en cada query, en cada commit, en cada escritura de estado), dejara correr el reintento y después comparara la tabla resultante contra una corrida limpia. Los dos bugs de staging y cursor salieron directamente de ahí.</p>
+<p>Primero lo corrí matando procesos en local: 6.422 cortes a mitad de camino sobre 7.079 casos entre Postgres, MySQL, S3, Delta, Iceberg y APIs, y todos recuperaron en el reintento sin perder ni repetir filas. Después llevé el sync incremental de Postgres a Postgres a pods reales en un cluster <code>kind</code> y maté 68 en pleno sync (66 contenedores con <code>SIGKILL</code> y 2 pods borrados a la fuerza). El reintento de Airflow terminó los 68 sin perder ni duplicar una fila, con una mediana de 85 segundos desde el corte hasta el cierre (60 de esos segundos son el <code>retry_delay</code> del DAG). En esa misma prueba, un millón de filas pasó por un pod con 512 MB de límite.</p>
+<p>También corrí la misma prueba contra Airbyte OSS 2.5.0: 46 syncs cortados en Postgres a Postgres (25 en <em>append</em> y 21 en <em>dedup</em>). Airbyte tampoco pierde filas; la única diferencia apareció en <em>append</em> cuando el corte cae justo entre publicar y guardar el estado, donde su reintento repite el lote (2 casos de 25).</p>
+<h2>El bug que recién apareció al apagar el nodo</h2>
+<p>Matar pods y contenedores no alcanza para probar Kubernetes. Faltaba apagar un nodo entero, y ahí saltó un problema bastante feo.</p>
+<p>Armé un cluster <code>kind</code> con dos nodos worker y bajé el nodo donde estaban corriendo los syncs (primero le corté la red, después apagué la máquina). Cuando un nodo desaparece así, nadie manda un cierre de conexión TCP. Para Postgres, el cliente sigue conectado, con la transacción abierta y la tabla de staging bloqueada. Airflow detectó la caída y lanzó el reintento en el segundo nodo, pero ese reintento se quedó esperando un lock que tenía un pod que ya no existía.</p>
+<p>En una de las pruebas el reintento seguía clavado a los 20 minutos, hasta que el script cerró la sesión muerta a mano. En otra esperó casi 10 minutos a que TCP se diera por vencido. Con los defaults de Linux, si no hay tráfico pendiente de envío, una conexión muda puede tardar más de dos horas en caerse.</p>
+<p>Lo resolví seteando cuatro parámetros <strong>por sesión</strong> al abrir la conexión con Postgres para que el servidor dé de baja a un cliente mudo a los ~2 minutos: <code>tcp_keepalives_idle</code>, <code>tcp_keepalives_interval</code>, <code>tcp_keepalives_count</code> y <code>tcp_user_timeout</code>. Con eso el reintento dejó de quedar trabado y el sync se recuperó solo en poco más de 6 minutos (6 min 15–18 s): algo más de 5 minutos es lo que tarda Airflow en declarar muerta la task por defecto (<code>task_instance_heartbeat_timeout</code>, 300 s), 1 minuto es el <code>retry_delay</code>, y el reintento en sí llevó entre 4 y 6 segundos.</p>
+
+<figure class="stat-chart" aria-label="Recuperación tras pérdida de nodo">
+  <figcaption>Recuperación tras pérdida de nodo</figcaption>
+  <div class="bar-row">
+    <span class="bar-label">Colgado hasta kill manual · 20 min</span>
+    <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Timeout TCP · ~10 min</span>
+    <div class="bar-track"><div class="bar-fill bar-fill-alt" style="width:50%"></div></div>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">Params por sesión · ~6 min</span>
+    <div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:30%"></div></div>
+  </div>
+</figure>
+
+<p>Con esto queda cubierta la parte pesada de correr un sync en un pod. Si todavía no leíste el contexto de costos y cuándo conviene, está en <a href="../tu-orquestador-ya-sabe-lanzar-pods/">Tu orquestador ya sabe lanzar pods</a>; en la tercera nota cuento <a href="../como-mudarse-sin-recargar-todo/">De una plataforma de ingesta a pods en tu orquestador: cómo migrar sin recargar todo</a>.</p>
+
+    </div>
+    <nav class="series-nav" aria-label="Navegación de la serie">
+      <a href="../tu-orquestador-ya-sabe-lanzar-pods/" class="nav-prev"><span class="nav-label">← Anterior en la serie</span><span class="nav-title">Tu orquestador ya sabe lanzar pods</span></a>
+      <a href="../como-mudarse-sin-recargar-todo/" class="nav-next"><span class="nav-label">Siguiente en la serie →</span><span class="nav-title">De una plataforma de ingesta a pods en tu orquestador: cómo migrar sin recargar todo</span></a>
+    </nav>
+  </article>
+</body>
+</html>
