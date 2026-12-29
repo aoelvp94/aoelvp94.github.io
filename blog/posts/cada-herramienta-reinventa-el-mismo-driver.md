@@ -7,7 +7,7 @@ series: "La revolución ADBC, herramienta por herramienta"
 series_order: 1
 translation: adbc-every-tool-same-driver
 excerpt: "En el dbt Summit 2026 vi la charla de Matt Topol sobre un año construyendo drivers ADBC, y me quedé con una idea: mucho código cliente todavía mueve los datos fila por fila, y cada herramienta termina resolviendo eso por su cuenta."
-draft: true
+draft: false
 ---
 
 En el dbt Summit 2026 vi la sesión de Matt Topol, "ADBC in production: zero-copy, non-zero problems" [1][2]. Contó un año construyendo drivers ADBC en Columnar, y hubo una parte que me quedó dando vueltas. Las bases de datos se vectorizaron hace años, pero mucho del código cliente que habla con ellas todavía mueve los datos fila por fila. El resumen que publicó dbt Labs lo dice bien: los protocolos cliente orientados a filas se convirtieron, sin hacer ruido, en el verdadero cuello de botella [2].

@@ -7,7 +7,7 @@ series: "La revolución ADBC, herramienta por herramienta"
 series_order: 2
 translation: adbc-airflow-adbchook
 excerpt: "Airflow trae AdbcHook en su provider apache-arrow, así que esperaba que las conexiones ADBC cargaran los datos en batches de Arrow. Cuando miré insert_rows, armaba batches de Arrow y después los bindeaba como filas."
-draft: true
+draft: false
 ---
 
 Airflow trae `AdbcHook` en su provider apache-arrow, así que cuando empecé a mirar ADBC en Airflow esperaba que las conexiones ADBC cargaran los datos en batches de Arrow. Después leí `insert_rows`.

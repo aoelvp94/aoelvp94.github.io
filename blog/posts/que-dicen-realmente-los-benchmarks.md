@@ -7,7 +7,7 @@ series: "La revolución ADBC, herramienta por herramienta"
 series_order: 4
 translation: adbc-benchmarks-open-upstream
 excerpt: "Después de medir ADBC en Airflow, Superset, JupySQL, DBeaver y las cargas para dbt, quise poner los números uno al lado del otro y ver qué tienen en común."
-draft: true
+draft: false
 ---
 
 Después de medir ADBC en Airflow, Superset, JupySQL, DBeaver y las cargas para dbt, quise poner los números uno al lado del otro y ver qué tienen en común. Cada corrida tiene su máquina, sus versiones y su carga de trabajo, así que comparo caminos dentro de cada corrida y miro el tamaño de la diferencia.
@@ -55,7 +55,7 @@ note: dbt-adbc-ingestion-bench, results/BENCH.md, 10 de noviembre de 2026
 | Prototipo de Superset | camino de filas vs `from_arrow`, 1M de filas, hasta IPC | 10.7× Postgres, 26.8× DuckDB, 18.7× Flight SQL | [superset-adbc-arrow-demo](https://github.com/aoelvp94/superset-adbc-arrow-demo) [5] |
 | PR #46353 de Superset | flag apagado vs prendido, `Database.get_df` de DuckDB, 1M de filas | 7.13 s → 1.32 s (5.4×) | [PR #9 del repo demo](https://github.com/aoelvp94/superset-adbc-arrow-demo/blob/10-current-pr-results/README.md) [6] |
 | JupySQL | `.PolarsDataFrame()`, SQLAlchemy vs ADBC | 29–78x DuckDB, 5.5–6.4x PostgreSQL | [jupysql-adbc-demo](https://github.com/aoelvp94/jupysql-adbc-demo) [7] |
-| Plugin de DBeaver | plugin vs JDBC, tabla ancha de 1M de filas, Java 25 | 7.0x DuckDB, 1.5x SQLite, 1.3x PostgreSQL | [dbeaver-adbc-demo](https://github.com/aoelvp94/dbeaver-adbc-demo/blob/postgres-copy/bench/BENCH.md) [8] |
+| Plugin de DBeaver | plugin vs JDBC, tabla ancha de 1M de filas, Java 25 | 7.0x DuckDB, 1.5x SQLite, 1.3x PostgreSQL | [dbeaver-adbc-demo](https://github.com/aoelvp94/dbeaver-adbc-demo/blob/main/bench/BENCH.md) [8] |
 | Cargas para dbt | `dbt seed` vs carga ADBC en streaming, Postgres, 1m de filas | 449 s → 0.62 s | [dbt-adbc-ingestion-bench](https://github.com/aoelvp94/dbt-adbc-ingestion-bench/tree/04-results-and-readme) [1] |
 
 ## Lo que tienen en común los números
@@ -96,7 +96,7 @@ La idea con la que arranqué sigue en pie: cada comunidad puede reusar lo que ap
 - [5] [README de aoelvp94/superset-adbc-arrow-demo](https://github.com/aoelvp94/superset-adbc-arrow-demo) — corrida del 14 de noviembre de 2026.
 - [6] [superset-adbc-arrow-demo, sección "Current PR"](https://github.com/aoelvp94/superset-adbc-arrow-demo/blob/10-current-pr-results/README.md) — 23 de diciembre de 2026.
 - [7] [README de aoelvp94/jupysql-adbc-demo](https://github.com/aoelvp94/jupysql-adbc-demo) — tabla de speedups.
-- [8] [dbeaver-adbc-demo, bench/BENCH.md en la rama postgres-copy](https://github.com/aoelvp94/dbeaver-adbc-demo/blob/postgres-copy/bench/BENCH.md) — "Java 25, as in DBeaver 26.3.1" y "All rows through COPY", 28 y 29 de diciembre de 2026.
+- [8] [dbeaver-adbc-demo, bench/BENCH.md](https://github.com/aoelvp94/dbeaver-adbc-demo/blob/main/bench/BENCH.md) — "Java 25, as in DBeaver 26.3.1" y "All rows through COPY", 28 y 29 de diciembre de 2026.
 - [9] [apache/arrow-adbc#5183: PostgreSQL driver in the macOS wheel is built without optimization](https://github.com/apache/arrow-adbc/issues/5183) — issue, 25 de diciembre de 2026.
 - [10] [Changelog de apache-airflow-providers-apache-arrow](https://airflow.apache.org/docs/apache-airflow-providers-apache-arrow/stable/changelog.html) — 0.2.0, 9 de noviembre de 2026.
 - [11] [Código de GenericTransfer, apache/airflow](https://github.com/apache/airflow/blob/main/providers/common/sql/src/airflow/providers/common/sql/operators/generic_transfer.py).

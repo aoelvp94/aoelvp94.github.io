@@ -7,7 +7,7 @@ series: "La revolución ADBC, herramienta por herramienta"
 series_order: 3
 translation: adbc-rows-to-arrow-reads
 excerpt: "Airflow mueve datos entre sistemas. Superset, JupySQL y DBeaver están del otro lado: leen resultados de consultas y se los muestran a una persona. La misma conversión a filas aparece ahí, en Python y en Java."
-draft: true
+draft: false
 ---
 
 Airflow mueve datos entre sistemas. Superset, JupySQL y DBeaver están del otro lado: leen resultados de consultas y se los muestran a una persona, en un gráfico, un notebook o una grilla. La misma conversión a filas aparece ahí, en Python y en Java, así que probé la misma idea en los tres: mantener el resultado en Arrow el mayor tiempo posible, detrás de un switch opcional, y chequear que los valores coincidan con lo que la herramienta devuelve hoy.
@@ -78,7 +78,7 @@ Sigue: [Qué dicen realmente los benchmarks, y qué sigue abierto upstream](que-
 - [8] [ploomber/jupysql#1084: Read ADBC DBAPI results as Arrow record batches](https://github.com/ploomber/jupysql/pull/1084) — pull request, 16 de noviembre de 2026.
 - [9] [aoelvp94/jupysql-adbc-demo](https://github.com/aoelvp94/jupysql-adbc-demo) — prototipo, benchmark y notebook de Colab.
 - [10] [README de aoelvp94/dbeaver-adbc-demo](https://github.com/aoelvp94/dbeaver-adbc-demo) — prototipo de plugin de DBeaver para ADBC.
-- [11] [dbeaver-adbc-demo, bench/BENCH.md en la rama postgres-copy](https://github.com/aoelvp94/dbeaver-adbc-demo/blob/postgres-copy/bench/BENCH.md) — mediciones con Java 25 (28 de diciembre de 2026) y "All rows through COPY" (29 de diciembre de 2026).
+- [11] [dbeaver-adbc-demo, bench/BENCH.md](https://github.com/aoelvp94/dbeaver-adbc-demo/blob/main/bench/BENCH.md) — mediciones con Java 25 (28 de diciembre de 2026) y "All rows through COPY" (29 de diciembre de 2026).
 - [12] [dbeaver-adbc-demo PR #24: Read all rows from PostgreSQL through COPY](https://github.com/aoelvp94/dbeaver-adbc-demo/pull/24) — abierto, 29 de diciembre de 2026.
 - [13] [apache/arrow-adbc#5183: PostgreSQL driver in the macOS wheel is built without optimization](https://github.com/apache/arrow-adbc/issues/5183) — issue, 25 de diciembre de 2026, y mi comentario del 26 de diciembre de 2026.
 - [14] Matthew Topol, *In-Memory Analytics with Apache Arrow*, 2nd ed., Packt, 2024, cap. 8, p. 287.
