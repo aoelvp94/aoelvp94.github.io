@@ -7,7 +7,7 @@ series: "The ADBC revolution, one tool at a time"
 series_order: 3
 translation: adbc-rows-to-arrow-reads
 excerpt: "Airflow moves data between systems. Superset, JupySQL and DBeaver sit on the other side: they read query results and show them to a person. The same row conversion shows up there, in Python and in Java."
-draft: true
+draft: false
 ---
 
 Airflow moves data between systems. Superset, JupySQL and DBeaver sit on the other side: they read query results and show them to a person, in a chart, a notebook or a grid. The same row conversion shows up there, in Python and in Java, so I tried the same idea in all three: keep the result in Arrow for as long as possible, behind an opt-in switch, and check that the values match what the tool returns today.
@@ -78,7 +78,7 @@ Next: [What the benchmarks actually say, and what's still open upstream](what-th
 - [8] [ploomber/jupysql#1084: Read ADBC DBAPI results as Arrow record batches](https://github.com/ploomber/jupysql/pull/1084) — pull request, November 16, 2026.
 - [9] [aoelvp94/jupysql-adbc-demo](https://github.com/aoelvp94/jupysql-adbc-demo) — prototype, benchmark and Colab notebook.
 - [10] [aoelvp94/dbeaver-adbc-demo README](https://github.com/aoelvp94/dbeaver-adbc-demo) — prototype DBeaver plugin for ADBC.
-- [11] [dbeaver-adbc-demo, bench/BENCH.md on the postgres-copy branch](https://github.com/aoelvp94/dbeaver-adbc-demo/blob/postgres-copy/bench/BENCH.md) — Java 25 measurements (December 28, 2026) and "All rows through COPY" (December 29, 2026).
+- [11] [dbeaver-adbc-demo, bench/BENCH.md](https://github.com/aoelvp94/dbeaver-adbc-demo/blob/main/bench/BENCH.md) — Java 25 measurements (December 28, 2026) and "All rows through COPY" (December 29, 2026).
 - [12] [dbeaver-adbc-demo PR #24: Read all rows from PostgreSQL through COPY](https://github.com/aoelvp94/dbeaver-adbc-demo/pull/24) — open, December 29, 2026.
 - [13] [apache/arrow-adbc#5183: PostgreSQL driver in the macOS wheel is built without optimization](https://github.com/apache/arrow-adbc/issues/5183) — issue, December 25, 2026, and my comment of December 26, 2026.
 - [14] Matthew Topol, *In-Memory Analytics with Apache Arrow*, 2nd ed., Packt, 2024, ch. 8, p. 287.

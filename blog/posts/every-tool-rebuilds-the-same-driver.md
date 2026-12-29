@@ -7,7 +7,7 @@ series: "The ADBC revolution, one tool at a time"
 series_order: 1
 translation: adbc-every-tool-same-driver
 excerpt: "At dbt Summit 2026 I watched Matt Topol talk about a year of building ADBC drivers, and one idea stuck with me: a lot of client code still moves data row by row, and every tool ends up solving that on its own."
-draft: true
+draft: false
 ---
 
 At dbt Summit 2026 I watched Matt Topol's breakout session, "ADBC in production: zero-copy, non-zero problems" [1][2]. He went through a year of building ADBC drivers at Columnar, and one part stayed with me. Databases went vectorized years ago, but a lot of the client code that talks to them still moves data row by row. The dbt Labs write-up of the talk puts it well: row-oriented client protocols quietly became the real bottleneck [2].
