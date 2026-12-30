@@ -40,7 +40,6 @@ MONTHS = {
 T = {
     "en": {
         "html_lang": "en",
-        "travel": "Travel",
         "lang_label": "Language",
         "kicker": "The blog",
         "hero": "Notes from the road and the data stack",
@@ -77,7 +76,6 @@ T = {
     },
     "es": {
         "html_lang": "es-AR",
-        "travel": "Viajes",
         "lang_label": "Idioma",
         "kicker": "El blog",
         "hero": "Notas del camino y del mundo de los datos",
@@ -376,8 +374,6 @@ def page(title: str, desc: str, content: str, post: Post | None = None, title_es
             cur = ' aria-current="true"' if l == post.lang else ""
             opts += f'<a href="{href}" hreflang="{l}" lang="{l}" title="{name}" data-set-lang="{l}"{cur}>{l.upper()}</a>'
         toggle = f'<span class="lang-toggle" role="group" aria-label="{t["lang_label"]}">{opts}</span>'
-        arg = "/argentina/es/" if post.lang == "es" else "/argentina/"
-        links = f'<a href="/travel/">{t["travel"]}</a>\n      <a href="{arg}">Argentina</a>'
         og_type = "article"
     else:
         root = '<html lang="en" data-i18n="inline">'
@@ -389,7 +385,6 @@ def page(title: str, desc: str, content: str, post: Post | None = None, title_es
             '<button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="true">EN</button>'
             '<button type="button" data-set-lang="es" lang="es" title="Español" aria-pressed="false">ES</button></span>'
         )
-        links = '<a href="/travel/" data-es="Viajes">Travel</a>\n      <a href="/argentina/" data-es-href="/argentina/es/">Argentina</a>'
         og_type = "website"
     return f"""<!DOCTYPE html>
 {root}
@@ -411,7 +406,6 @@ def page(title: str, desc: str, content: str, post: Post | None = None, title_es
     <strong><a href="/">{AUTHOR}</a></strong>
     <nav>
       <a href="/">CV</a>
-      {links}
       <a href="/blog/" class="active">Blog</a>
       <a href="https://github.com/aoelvp94">GitHub</a>
       {toggle}
