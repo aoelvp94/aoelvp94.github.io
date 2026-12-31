@@ -60,12 +60,16 @@ jobs:
           cp -r argentina site/
           python3 blog/gen.py --out site/blog
           cp -r ingestion site/
+          cp -r airbyte site/
+          cp -r data-logic site/
           cp -r i18n site/
           test -f site/argentina/index.html
           test -f site/argentina/es/index.html
           test -f site/i18n/lang.js
           test -f site/blog/index.html
           test -f site/ingestion/index.html
+          test -f site/airbyte/index.html
+          test -f site/data-logic/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
