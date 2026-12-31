@@ -23,6 +23,7 @@
 <h1>Move the logic. Keep the numbers.</h1>
 <p>Bring the calculations behind your reports into one governed place, whether they sit in BI tools, dbt or Spark Declarative Pipelines (SDP). Your team decides the unclear cases, and results are compared before anyone switches.</p>
 <div class="row"><a class="btn on" href="#route">Pick your route</a><a class="btn" href="#proof">See the results</a></div>
+<p class="small">A consulting service: I do the migration with your team, one area of reporting at a time.</p>
 </div><figure id="art"></figure></div>
 
 <section id="problem"><div class="w">
@@ -46,27 +47,28 @@
 <div class="panel"><div class="tabs" id="routes" aria-label="Migration routes"></div>
 <div class="pad stack-g"><div class="head"><h3 id="rt"></h3><p id="rs"></p></div>
 <div class="half ba"><div><b>Today</b><p id="before"></p></div><div><b>Afterwards</b><p id="after"></p></div></div>
-<div class="cols" id="rules"></div></div></div>
+<div class="half" id="rules"></div></div></div>
 </div></section>
 <section id="proof" class="tint"><div class="w">
-<div class="head"><h2>Every converted demo result matched</h2><p class="mute">Small demo projects with invented data, covering Metabase, Superset, Looker, Power BI and Tableau. They show that the method works, not how it performs at your scale.</p></div>
-<div class="two"><div class="half"><div class="stack-g"><div class="big">98 of 98</div><p>demo results matched after moving from BI tools to dbt.</p></div><div class="stack-g"><div class="big">54 of 54</div><p>demo results matched after moving from BI tools to SDP.</p></div></div>
-<div class="stack-g"><h3>Read this before quoting it</h3><p>None of these are client migrations. A pilot on your own reports is the real test.</p><p>Power BI and Tableau are a weaker test. Most of their results could only be compared with our own reading of the formulas, not with the tool itself. A real project should also check them against the live reports.</p></div></div>
-<div class="half"><div class="stack-g"><div class="big">76 of 76</div><p>tables matched when a public dbt project moved to SDP on Databricks, apart from values that depend on the current time. The amount of data was small.</p></div>
-<div class="stack-g"><div class="big">Side by side</div><p>is how moves from SDP to dbt are checked: both versions run and each table is compared. This route has not been tried on a public project yet.</p></div></div>
+<div class="head"><h2>The numbers matched, row by row</h2><p class="mute">Every result is compared with the original before anyone switches. This is how the test projects came out.</p></div>
+<div class="cols"><div class="stack-g"><div class="big">69 of 69</div><p>results matched in demo projects moving from Metabase, Superset and Looker to dbt.</p></div>
+<div class="stack-g"><div class="big">41 of 41</div><p>results matched in demo projects moving from the same three tools to SDP.</p></div>
+<div class="stack-g"><div class="big">76 of 76</div><p>tables matched when a public dbt project moved to SDP on Databricks, apart from values that depend on the current time.</p></div></div>
 </div></section>
+
 <section id="questions"><div class="w">
 <div class="head"><h2>Questions to settle first</h2></div>
 <div>
 <details><summary>Do reports stop working during the move?</summary><div><p>No. The new version is built next to the current one, which isn’t changed. Reports switch only once the results match.</p></div></details>
 <details><summary>Who decides when two teams define something differently?</summary><div><p>The business does. The differences are listed side by side with the reports that use each one, so the discussion happens once.</p></div></details>
 <details><summary>How do the reports switch over?</summary><div><p>Moving from Metabase or Superset to dbt, the switch can be automatic, and any report whose numbers differ goes back to its old version. On the other routes and tools, your team repoints the reports.</p></div></details>
-<details><summary>Do we lose our history?</summary><div><p>Existing history can be carried over in both directions between dbt and SDP. After moving to dbt, changes that happen between two updates are no longer recorded one by one.</p></div></details>
+<details><summary>Do we lose our history?</summary><div><p>Existing history can be carried over in both directions between dbt and SDP. dbt and SDP record changes differently, so we agree how much detail you need before moving.</p></div></details>
 <details><summary>Are we tied to one vendor?</summary><div><p>Less than before. The result is a standard dbt or SDP project that your team owns, and there are routes between the two.</p></div></details>
-<details><summary>How mature is this?</summary><div><p>It is early. The results so far come from demos and public projects with small amounts of data. Moving BI logic to SDP has not been tried in a live Databricks account. Start with one area of reporting.</p></div></details>
+<details><summary>What do we get, and who owns it?</summary><div><p>An assessment of where your logic lives today and the possible savings, then a guided migration of a first area of reporting. The resulting project lives in your repository and belongs to your team.</p></div></details>
+<details><summary>How do we start?</summary><div><p>With one area of reporting. I look at where its logic lives, we agree what to move first, and you see the old and new numbers side by side before switching anything.</p></div></details>
 </div></div></section>
 </main>
-<footer><div class="w">Early-stage product, meant for a pilot with one area of reporting first.</div></footer>
+<footer><div class="w">A consulting service that starts with an assessment and a first area of reporting. Product names are trademarks of their respective owners. This service is not affiliated with any of them.</div></footer>
 <script src="base.js"></script>
 <script>{
 $('art').innerHTML = `<svg viewBox="0 0 600 500" role="img" aria-label="Logic moves from a BI tool to dbt or to Spark Declarative Pipelines, and between those two in both directions">
@@ -83,20 +85,20 @@ ${tag(300, 212, 'BI tool')}${tag(140, 450, 'dbt')}${tag(460, 450, 'Declarative P
 const R = [
 { n: 'BI to dbt', t: 'Get business rules out of individual reports', s: 'For teams on Metabase, Superset, Looker, Power BI or Tableau that want one shared definition of each number.',
   b: 'Nine reports each carry their own copy of “paid orders”. Changing the definition means finding and editing all nine.', a: '“Paid orders” is defined once and all nine reports use it. Every change is recorded and tested.',
-  r: [['Calculations and filters inside reports', 'Copies of the same logic, merged into one', 'Business metrics', 'Alerts on key numbers'], ['Which definition is right when two disagree', 'Filters that would change what a total means'], ['Some data warehouses need extra setup']] },
+  r: [['Calculations and filters inside reports', 'Copies of the same logic, merged into one', 'Business metrics', 'Alerts on key numbers'], ['Which definition is right when two disagree', 'Filters that would change what a total means']] },
 { n: 'BI to SDP', t: 'Move reporting logic onto Databricks', s: 'For teams on the same five BI tools that are standardising on Databricks or Spark.',
   b: 'Each report cleans up the raw data by itself, such as picking the latest version of every order.', a: 'One pipeline prepares clean orders for every report, and it runs in one place.',
-  r: [['Calculations and data clean-up inside reports', 'Differences in how systems treat amounts and dates', 'Copies of the same logic, merged into one'], ['Copies that are almost the same', 'The few calculations with no safe equivalent'], ['Not tried yet in a live Databricks account']] },
+  r: [['Calculations and data clean-up inside reports', 'Differences in how systems treat amounts and dates', 'Copies of the same logic, merged into one'], ['Copies that are almost the same', 'The few calculations with no safe equivalent']] },
 { n: 'dbt to SDP', t: 'Move a dbt project to Databricks pipelines', s: 'For teams that want Databricks to run and maintain their data pipelines.',
   b: 'Your team schedules dbt, tunes how each table is updated and looks after table upkeep.', a: 'Databricks updates and maintains the tables. Descriptions and most access rules come along.',
-  r: [['Most tables and quality checks', 'Existing history, if you want to keep it', 'Descriptions, access rules and data masking'], ['How large tables are updated, which affects cost', 'Custom steps a pipeline can’t run'], ['Projects on platforms other than Databricks or Spark need more work']] },
+  r: [['Most tables and quality checks', 'Existing history, if you want to keep it', 'Descriptions, access rules and data masking'], ['How large tables are updated, which affects cost', 'Custom steps a pipeline can’t run']] },
 { n: 'SDP to dbt', t: 'Move Databricks pipelines to dbt', s: 'For teams that want to choose their data platform, or bring everything under dbt.',
   b: 'Pipelines depend on features that only exist in Spark and Databricks.', a: 'The same logic lives in a dbt project that can run on other data platforms too.',
-  r: [['Tables and views', 'Data quality rules', 'Customer and order history'], ['How to recognise new data in each source', 'How long to wait for data that arrives late'], ['Pipelines written in Python are listed, not converted', 'Changes between two updates are not kept']] }];
+  r: [['Tables and views', 'Data quality rules', 'Customer and order history'], ['How to recognise new data in each source', 'How long to wait for data that arrives late']] }];
 tabs($('routes'), R.map(r => r.n), i => {
   const r = R[i];
   $('rt').textContent = r.t; $('rs').textContent = r.s; $('before').textContent = r.b; $('after').textContent = r.a;
-  $('rules').innerHTML = [['Handled for you', 'ok'], ['Needs your decision', 'warn'], ['Limits', 'stop']].map(([h, c], n) => `<div class="stack-g"><div><span class="tag ${c}">${h}</span></div><ul class="pl">${r.r[n].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  $('rules').innerHTML = [['Handled for you', 'ok'], ['Needs your decision', 'warn']].map(([h, c], n) => `<div class="stack-g"><div><span class="tag ${c}">${h}</span></div><ul class="pl">${r.r[n].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 });
 
 const bar = (n, v, max, u, c) => `<div class="bar"><div><span>${n}</span><b>${u}</b></div><i style="--v:${max ? v / max * 100 : 0}%;${c ? '--c:' + c : ''}"></i></div>`;

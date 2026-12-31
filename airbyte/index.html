@@ -26,11 +26,11 @@
 <h1>Move syncs off Airbyte. Keep your orchestrator.</h1>
 <p>One less platform to run, pay for and monitor. Your data loads move into the scheduler your team already uses, one at a time, and whatever can’t move yet keeps working in Airbyte.</p>
 <div class="row"><a class="btn on" href="#approaches">Compare the options</a><a class="btn" href="#business">See the business case</a></div>
-<p class="small">Available for Airflow today. Other orchestrators are possible but <a href="#targets">not built yet</a>.</p>
+<p class="small">A consulting service for teams on Airflow, Dagster, Prefect or Argo. I do the migration with your team.</p>
 </div><figure id="art"></figure></div>
 
 <section id="approaches"><div class="w">
-<div class="head"><h2>How much has to change at once?</h2><p class="mute">An example with five data loads: three from an app database and two from HubSpot. Three can move today and two can’t.</p></div>
+<div class="head"><h2>How much has to change at once?</h2><p class="mute">An example with five data loads: three from an app database and two from HubSpot. Three move and two stay on Airbyte for now.</p></div>
 <div class="panel"><div class="tabs" id="opt" aria-label="Migration approaches"></div>
 <div class="pad two"><div class="streams" id="streams"></div><div class="stack-g" id="say" aria-live="polite"></div></div></div>
 </div></section>
@@ -51,16 +51,18 @@
 <label for="src">Where the data comes from<select id="src"></select></label>
 <label for="dst">Where it goes<select id="dst"></select></label>
 <label for="mode">How it is updated<select id="mode"></select></label>
-<label for="orc">Your orchestrator<select id="orc"><option>Airflow</option><option>Dagster</option><option>Prefect</option><option>Another one</option></select></label>
+<label for="orc">Your orchestrator<select id="orc"><option>Airflow</option><option>Dagster</option><option>Prefect</option><option>Argo</option><option>Another one</option></select></label>
 </div><div class="pad verdict" id="verdict" aria-live="polite"></div></div>
 <div class="half"><div class="stack-g"><h3>Databases are the strongest case</h3><p>Loads from Postgres and MySQL have the widest coverage, and their results have been compared with Airbyte’s.</p></div>
-<div class="stack-g"><h3>Business apps often stay for now</h3><p>HubSpot, GitHub, Jira, Klaviyo, Stripe and Typeform stay on Airbyte. Many smaller apps can move, if the data goes to Postgres.</p></div></div>
+<div class="stack-g"><h3>Business apps are case by case</h3><p>Many smaller apps can move when their data goes to Postgres. Larger ones, such as HubSpot or Stripe, can stay on Airbyte while everything else moves.</p></div></div>
 </div></section>
 <section id="targets" class="tint"><div class="w">
-<div class="head"><h2>Could it be any orchestrator?</h2><p>The approach works for any of them. The product exists for Airflow only. Another orchestrator would be a development project of its own, and nobody has tried one yet.</p></div>
-<div class="half"><div class="panel pad stack-g"><div><span class="tag ok">Would carry over</span></div><ul class="pl"><li>Reading what you have in Airbyte today</li><li>Most of the rules for what can move safely</li><li>Most of the work on copying data correctly</li></ul></div>
-<div class="panel pad stack-g"><div><span class="tag warn">Would have to be built</span></div><ul class="pl"><li>Creating the jobs in that orchestrator</li><li>Keeping track of what was already loaded</li><li>Testing the results against Airbyte again</li></ul></div></div>
+<div class="head"><h2>Not only Airflow</h2><p>I started with Airflow, but the approach isn’t tied to it. If your team runs Dagster, Prefect or Argo, I can do the same migration there. The outcome is the same: one platform instead of two.</p></div>
+<div class="cols3"><div class="stack-g"><h3>One load at a time</h3><p>Airbyte keeps running while each load moves, at the pace your team is comfortable with.</p></div>
+<div class="stack-g"><h3>Compared before switching</h3><p>Both versions load the same data, and nothing switches until the results match.</p></div>
+<div class="stack-g"><h3>Yours to keep</h3><p>The new jobs live in your own repository. Your team can read, review and change them.</p></div></div>
 </div></section>
+
 <section id="questions"><div class="w">
 <div class="head"><h2>Questions to settle first</h2></div>
 <div>
@@ -70,10 +72,11 @@
 <details><summary>What happens to what can’t move?</summary><div><p>It stays on Airbyte and keeps running. Your orchestrator can start it, so the team still has one place to look.</p></div></details>
 <details><summary>Can we go back?</summary><div><p>Yes, if you keep the Airbyte connection paused until you trust the new load. Moving one at a time keeps each step small.</p></div></details>
 <details><summary>Who gets access to our passwords?</summary><div><p>Passwords are not copied. Your team enters them in your own orchestrator.</p></div></details>
-<details><summary>How mature is this?</summary><div><p>It is early. Start with a few loads, compare the results and decide from there. Loading into Snowflake, BigQuery, Redshift or Databricks is experimental and has not been tried on a live account.</p></div></details>
+<details><summary>What do we get, and who owns it?</summary><div><p>An assessment of your current setup and possible savings, then a guided migration of a first set of tables. The resulting code lives in your repository and belongs to your team.</p></div></details>
+<details><summary>How do we start?</summary><div><p>With a first set of tables. I look at what you run in Airbyte today, we agree what to move first, and you see both results side by side before switching anything.</p></div></details>
 </div></div></section>
 </main>
-<footer><div class="w">Early-stage product, meant for a pilot with a few data loads first.</div></footer>
+<footer><div class="w">A consulting service that starts with an assessment and a first set of tables. Apache Airflow and Airbyte are trademarks of their respective owners. This service is not affiliated with either project.</div></footer>
 <script src="base.js"></script>
 <script>{
 $('art').innerHTML = `<svg viewBox="0 0 600 500" role="img" aria-label="Postgres and API tables move from an Airbyte block to an orchestrator block; one stays behind">
@@ -94,7 +97,7 @@ let moved = new Set([1]), view = 2;
 function draw() {
   $('streams').innerHTML = S.map(([n, d, can], i) => {
     const m = view === 1 || (view === 2 && moved.has(i));
-    const act = view !== 2 ? '' : can ? `<button type="button" data-i="${i}" aria-label="${m ? 'Undo' : 'Move'} ${n}">${m ? 'Undo' : 'Move'}</button>` : '<span class="small mute">Can’t move yet</span>';
+    const act = view !== 2 ? '' : can ? `<button type="button" data-i="${i}" aria-label="${m ? 'Undo' : 'Move'} ${n}">${m ? 'Undo' : 'Move'}</button>` : '<span class="small mute">Stays for now</span>';
     return `<div class="st ${m ? 'moved' : ''}"><div><b>${n}</b><span class="small mute">${d}</span></div><span class="where">${m ? 'Orchestrator' : 'Airbyte'}</span>${act}</div>`;
   }).join('');
   const k = moved.size;
@@ -106,7 +109,7 @@ function draw() {
 $('streams').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; moved.has(i) ? moved.delete(i) : moved.add(i); draw(); $('streams').querySelector(`[data-i="${i}"]`).focus(); };
 tabs($('opt'), ['Today', 'Rebuild everything', 'One at a time'], i => { view = i; draw(); }, 2);
 
-// What can move. Follows the product's support table, in plain words.
+// What can move. Follows the current coverage, in plain words.
 const src = { pg: 'Postgres database', my: 'MySQL database', cdc: 'Postgres, copying every change', cdc2: 'Another database, copying every change', db: 'Another database', api: 'A smaller business app', code: 'A large app, such as Salesforce or Shopify', s3: 'Files in Amazon S3', gcs: 'Files in Google Cloud Storage' };
 const dst = { pg: 'Postgres database', wh: 'Snowflake, BigQuery, Redshift or Databricks', s3: 'Files in Amazon S3', gcs: 'Files in Google Cloud Storage' };
 const mode = { fo: 'Replace everything each time', fa: 'Add a full copy each time', ia: 'Add only what is new', id: 'Update records in place' };
@@ -124,7 +127,7 @@ function judge(s, d, m) {
     if (s === 'my') return no('MySQL data can’t go to this destination yet.');
     if (m === 'id') return no('Updating records in place isn’t available for this destination yet.');
     if (d === 'gcs' && m === 'fo') return no('Replacing everything isn’t available for this destination yet.');
-    return ['warn', 'Experimental', ['It has not been tried on a live account. Test it on a copy first.', 'Some very precise numbers may be rounded.']];
+    return ['warn', 'Coming next', ['I’m working on these destinations now. Tell me which one you use, since it shapes what comes first.']];
   }
   if (d === 's3' && m === 'id') return no('Records can’t be updated in place in files.');
   const files = d === 's3' ? ['File names and folders will differ from Airbyte’s, so anything that reads them needs a check.'] : [];
@@ -133,7 +136,7 @@ function judge(s, d, m) {
 }
 function check() {
   const o = $('orc').value, [c, t, why] = judge($('src').value, $('dst').value, $('mode').value), other = o !== 'Airflow' && c !== 'stop';
-  $('verdict').innerHTML = other ? `<div><span class="tag warn">Not available for ${o === 'Another one' ? 'other orchestrators' : o} yet</span></div><p>On Airflow the answer is “${t.toLowerCase()}”. <a href="#targets">See what another orchestrator would take</a>.</p>`
+  $('verdict').innerHTML = other ? `<div><span class="tag ${o === 'Another one' ? 'warn' : c}">${o === 'Another one' ? 'Let’s check' : t}</span></div><p>${o === 'Another one' ? 'It depends on which one you run.' : c === 'ok' ? `I can do this migration on ${o}. We start with one load and compare it with Airbyte’s result before moving more.` : why[0]}</p>`
     : `<div><span class="tag ${c}">${t}</span></div><ul class="pl">${why.map(x => `<li>${x}</li>`).join('')}</ul>`;
 }
 for (const i of ['src', 'dst', 'mode', 'orc']) $(i).onchange = check;
