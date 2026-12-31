@@ -12,7 +12,7 @@ draft: false
 
 At dbt Summit 2026 I watched Matt Topol's breakout session, "ADBC in production: zero-copy, non-zero problems" [1][2]. He went through a year of building ADBC drivers at Columnar, and one part stayed with me. Databases went vectorized years ago, but a lot of the client code that talks to them still moves data row by row. The dbt Labs write-up of the talk puts it well: row-oriented client protocols quietly became the real bottleneck [2].
 
-ADBC (Arrow Database Connectivity) is a vendor-neutral standard that gives applications one API for talking to many database drivers, and every driver hands data back in Apache Arrow's columnar format instead of the mostly row-oriented ODBC and JDBC APIs [2][3][17]. dbt v2 uses it as the core communication layer for its adapters, and Airflow, dltHub and Power BI have adopted it too [2]. Two years earlier, Topol's book still described ADBC as waiting for that kind of adoption from big apps like Airflow and dbt [17].
+ADBC (Arrow Database Connectivity) is a vendor-neutral standard that gives applications one API for talking to many database drivers, and every driver hands data back in Apache Arrow's columnar format instead of the mostly row-oriented ODBC and JDBC APIs [2][3][17]. dbt v2 uses it as the core communication layer for its adapters, and Airflow, dltHub and Power BI have adopted it too [2]. Two years earlier, Topol's book still described ADBC as waiting for that kind of adoption from big apps like Airflow and dbt [17]. If ADBC is new to you, Hoyt Emerson's introduction walks through connections, cursors and bulk ingest in Python [18].
 
 What I took from the talk was less about any single tool and more about the ecosystem. Airflow, Superset, JupySQL, DBeaver and the scripts we write around dbt all read results or write rows, and each one has its own drivers, its own conversions and its own idea of how a result should look in memory. When one of them learns to keep data in Arrow, the others don't automatically benefit. So I started what I call, half jokingly, an ADBC revolution: take the same idea to each community and see where it fits, instead of watching each project solve the same problem separately.
 
@@ -43,6 +43,10 @@ Working through these tools taught me that ADBC is a good default for moving dat
 
 So the interesting question for each tool is where the row conversion happens and whether Arrow can skip it, and the answer depends on the driver, the types and what the tool does with the data afterwards.
 
+## Installing drivers can be shared too
+
+Each tool also has its own way of getting drivers onto a machine. Columnar has a command-line tool that can replace that, `dbc`: you run something like `dbc install postgresql`, and it registers the driver through an ADBC driver manifest [19][20]. A tool that looks up drivers through the ADBC driver manager can then open it by name, for example with `driver="postgresql"` in Python [20]. Some of the drivers available through `dbc`, like Teradata's, require a license [19].
+
 ## The rest of the series
 
 - [Part 2: Airflow already had AdbcHook. It just wasn't using bulk ingest](airflow-already-had-adbchook.md)
@@ -68,3 +72,6 @@ So the interesting question for each tool is where the row conversion happens an
 - [15] [apache/arrow-adbc#5183: PostgreSQL driver in the macOS wheel is built without optimization](https://github.com/apache/arrow-adbc/issues/5183) — issue, December 25, 2026.
 - [16] [apache/airflow#77606: Idea: streaming COPY-based transfer operator for PostgreSQL → PostgreSQL](https://github.com/apache/airflow/issues/77606) — see zeroshade's comment of December 2, 2026 on COPY improvements in the PostgreSQL ADBC driver.
 - [17] Matthew Topol, *In-Memory Analytics with Apache Arrow*, 2nd ed., Packt, 2024, ch. 8, pp. 265–269; ch. 12, p. 369.
+- [18] [ADBC: An Intro to NextGen Database Connections](https://thefulldatastack.substack.com/p/adbc-an-intro-to-nextgen-database) — Hoyt Emerson, The Full Data Stack, January 15, 2026. Made in partnership with Columnar.
+- [19] [dbc documentation](https://docs.columnar.tech/dbc/) — Columnar, including [private drivers](https://docs.columnar.tech/dbc/guides/private_drivers/).
+- [20] [ADBC driver manifests](https://arrow.apache.org/adbc/current/format/driver_manifests.html) — Apache Arrow.

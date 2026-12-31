@@ -44,7 +44,7 @@ En `.PolarsDataFrame()`, el camino ADBC fue entre 29 y 78x más rápido que el c
 
 ## DBeaver: la misma idea en Java
 
-DBeaver habla con las bases a través de JDBC, así que armé un prototipo de plugin de fuente de datos ADBC sobre el modelo no-JDBC. Los resultados llegan como record batches de Arrow a través de `adbc-driver-jni`, y `AdbcResultSet` implementa el `DBCResultSet` de DBeaver [10]. Se conecta a DuckDB, SQLite, MySQL, MariaDB, Databricks, Redshift, ClickHouse, Trino, Spark y DataFusion, además de drivers custom [10].
+DBeaver habla con las bases a través de JDBC, así que armé un prototipo de plugin de fuente de datos ADBC sobre el modelo no-JDBC. Los resultados llegan como record batches de Arrow a través de `adbc-driver-jni`, y `AdbcResultSet` implementa el `DBCResultSet` de DBeaver [10]. Se conecta a DuckDB, SQLite, MySQL, MariaDB, Databricks, Redshift, ClickHouse, Trino, Spark y DataFusion, además de drivers custom [10]. Para MySQL, ClickHouse, Trino, Spark y DataFusion, también podés instalar el driver con `dbc` y dejar vacío el campo de la librería del driver, y el plugin encuentra el driver instalado por nombre [10][15].
 
 Del lado de Java aprendí que buena parte de la ganancia depende de cómo el plugin convierte Arrow a objetos Java. Convertir las columnas numéricas de a un batch por vez, en lugar de celda por celda, dejó el caso angosto de DuckDB a la par de JDBC [11].
 
@@ -82,3 +82,4 @@ Sigue: [Qué dicen realmente los benchmarks, y qué sigue abierto upstream](que-
 - [12] [dbeaver-adbc-demo PR #24: Read all rows from PostgreSQL through COPY](https://github.com/aoelvp94/dbeaver-adbc-demo/pull/24) — abierto, 29 de diciembre de 2026.
 - [13] [apache/arrow-adbc#5183: PostgreSQL driver in the macOS wheel is built without optimization](https://github.com/apache/arrow-adbc/issues/5183) — issue, 25 de diciembre de 2026, y mi comentario del 26 de diciembre de 2026.
 - [14] Matthew Topol, *In-Memory Analytics with Apache Arrow*, 2nd ed., Packt, 2024, cap. 8, p. 287.
+- [15] [Documentación de dbc](https://docs.columnar.tech/dbc/) — la herramienta de línea de comandos de Columnar para instalar drivers ADBC.
