@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Airbyte to your orchestrator</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--field:light-dark(#5a48f5,#3a2cc0);--accent:light-dark(#4634e0,#aba1ff);--on:light-dark(#fff,#12161f)}
+.streams{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 150px 120px;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.st b{display:block}.st.moved{border-color:var(--accent)}
+.st button{justify-content:center;min-height:44px;padding:6px 10px}
+.st .where{font-weight:600;font-size:15px}.moved .where{color:var(--accent)}
+.meter{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.verdict{border-top:1px solid var(--line);display:grid;gap:14px}
+@media(max-width:860px){.cols3{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr) 112px}.st .where{grid-column:1;grid-row:2}.st button{grid-row:1/3;grid-column:2}}
+@media(max-width:420px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="w"><b>Airbyte to your orchestrator</b><nav aria-label="Page sections"><a href="#approaches">The options</a><a href="#business">Business case</a><a href="#checker">What can move</a><a href="#targets">Orchestrators</a><a href="#questions">Questions</a></nav></div></header>
+<main>
+<div class="hero"><div>
+<h1>Move syncs off Airbyte. Keep your orchestrator.</h1>
+<p>One less platform to run, pay for and monitor. Your data loads move into the scheduler your team already uses, one at a time, and whatever can’t move yet keeps working in Airbyte.</p>
+<div class="row"><a class="btn on" href="#approaches">Compare the options</a><a class="btn" href="#business">See the business case</a></div>
+<p class="small">Available for Airflow today. Other orchestrators are possible but <a href="#targets">not built yet</a>.</p>
+</div><figure id="art"></figure></div>
+
+<section id="approaches"><div class="w">
+<div class="head"><h2>How much has to change at once?</h2><p class="mute">An example with five data loads: three from an app database and two from HubSpot. Three can move today and two can’t.</p></div>
+<div class="panel"><div class="tabs" id="opt" aria-label="Migration approaches"></div>
+<div class="pad two"><div class="streams" id="streams"></div><div class="stack-g" id="say" aria-live="polite"></div></div></div>
+</div></section>
+
+<section id="business" class="tint"><div class="w">
+<div class="head"><h2>What does a second platform cost?</h2><p class="mute">Example: copying one table of a million rows every day.</p></div>
+<div class="cols3"><div class="stack-g"><div class="big">$189</div><h3>Airbyte Cloud, per month</h3><p>The smallest published plan that covers this volume. It has room for some more data.</p></div>
+<div class="stack-g"><div class="big">About $60</div><h3>Running Airbyte yourself, per month</h3><p>The smallest server it fits on, before storage, backups and the cost of looking after it.</p></div>
+<div class="stack-g"><div class="big">Under $1</div><h3>In an orchestrator you already run, per month</h3><p>Only the extra computing for this load. The orchestrator’s own cost is not included.</p></div></div>
+<p class="mute small">Estimates from measured usage and published US prices as of 20 November 2026. Check them against your own volumes and contract. Airbyte’s fixed cost only goes away when the last load leaves it.</p>
+<div class="panel"><div class="pad two"><div class="stack-g"><h3>How much could you save?</h3><p class="mute small">The starting values are examples, not a quote. Replace them with your own.</p>
+<div class="half"><label for="plan">How you use Airbyte<select id="plan"><option value="cloud">Airbyte Cloud</option><option value="self">On our own servers</option></select></label><label for="bill">Airbyte cost per month, $<input id="bill" type="number" min="0" max="1000000" step="1" value="999"></label><label for="n">Data loads in Airbyte<input id="n" type="number" min="0" max="5000" step="1" value="40"></label><label for="pc">Share that can move, %<input id="pc" type="number" min="0" max="100" step="1" value="60"></label><label for="up">Hours a month saved on upkeep<input id="up" type="number" min="0" max="2000" step="1" value="6"></label><label for="rate">Cost of one team hour, $<input id="rate" type="number" min="0" max="1000" step="1" value="75"></label><label for="hr">Hours to review each load moved<input id="hr" type="number" min="0" max="200" step="0.5" value="2"></label><label for="extra">Added orchestrator cost per month, $<input id="extra" type="number" min="0" max="100000" step="1" value="10"></label><label for="fee">Price of the migration project, $<input id="fee" type="number" min="0" max="10000000" step="1" value="0"></label><label for="hh">Hours to rebuild one load by hand<input id="hh" type="number" min="0" max="200" step="0.5" value="8"></label></div></div>
+<div class="stack-g" id="est" aria-live="polite"></div></div></div>
+</div></div></section>
+<section id="checker"><div class="w">
+<div class="head"><h2>Which of your loads can move?</h2><p class="mute">Describe one and see the answer.</p></div>
+<div class="panel"><div class="pad pick">
+<label for="src">Where the data comes from<select id="src"></select></label>
+<label for="dst">Where it goes<select id="dst"></select></label>
+<label for="mode">How it is updated<select id="mode"></select></label>
+<label for="orc">Your orchestrator<select id="orc"><option>Airflow</option><option>Dagster</option><option>Prefect</option><option>Another one</option></select></label>
+</div><div class="pad verdict" id="verdict" aria-live="polite"></div></div>
+<div class="half"><div class="stack-g"><h3>Databases are the strongest case</h3><p>Loads from Postgres and MySQL have the widest coverage, and their results have been compared with Airbyte’s.</p></div>
+<div class="stack-g"><h3>Business apps often stay for now</h3><p>HubSpot, GitHub, Jira, Klaviyo, Stripe and Typeform stay on Airbyte. Many smaller apps can move, if the data goes to Postgres.</p></div></div>
+</div></section>
+<section id="targets" class="tint"><div class="w">
+<div class="head"><h2>Could it be any orchestrator?</h2><p>The approach works for any of them. The product exists for Airflow only. Another orchestrator would be a development project of its own, and nobody has tried one yet.</p></div>
+<div class="half"><div class="panel pad stack-g"><div><span class="tag ok">Would carry over</span></div><ul class="pl"><li>Reading what you have in Airbyte today</li><li>Most of the rules for what can move safely</li><li>Most of the work on copying data correctly</li></ul></div>
+<div class="panel pad stack-g"><div><span class="tag warn">Would have to be built</span></div><ul class="pl"><li>Creating the jobs in that orchestrator</li><li>Keeping track of what was already loaded</li><li>Testing the results against Airbyte again</li></ul></div></div>
+</div></section>
+<section id="questions"><div class="w">
+<div class="head"><h2>Questions to settle first</h2></div>
+<div>
+<details><summary>Will our numbers change?</summary><div><p>They shouldn’t, and you can check before switching. For database loads that only bring in new rows, the results matched Airbyte’s in every sync compared. Known differences are listed for each load, so your team can accept or reject them.</p></div></details>
+<details><summary>What if something fails halfway?</summary><div><p>A failed load is retried. In tests, loads were interrupted on purpose more than 6,000 times, and no rows were lost or repeated.</p></div></details>
+<details><summary>Do we have to load everything again?</summary><div><p>Often not. Many Postgres loads can continue from where Airbyte stopped. Others start with one full load.</p></div></details>
+<details><summary>What happens to what can’t move?</summary><div><p>It stays on Airbyte and keeps running. Your orchestrator can start it, so the team still has one place to look.</p></div></details>
+<details><summary>Can we go back?</summary><div><p>Yes, if you keep the Airbyte connection paused until you trust the new load. Moving one at a time keeps each step small.</p></div></details>
+<details><summary>Who gets access to our passwords?</summary><div><p>Passwords are not copied. Your team enters them in your own orchestrator.</p></div></details>
+<details><summary>How mature is this?</summary><div><p>It is early. Start with a few loads, compare the results and decide from there. Loading into Snowflake, BigQuery, Redshift or Databricks is experimental and has not been tried on a live account.</p></div></details>
+</div></div></section>
+</main>
+<footer><div class="w">Early-stage product, meant for a pilot with a few data loads first.</div></footer>
+<script src="base.js"></script>
+<script>{
+$('art').innerHTML = `<svg viewBox="0 0 600 500" role="img" aria-label="Postgres and API tables move from an Airbyte block to an orchestrator block; one stays behind">
+<g fill="none" stroke="#fff" stroke-width="3"><path d="M190 190L415 316" stroke-width="5"/><path d="M160 214L385 340" stroke-width="5"/><path d="M415 316L500 268V170" stroke-opacity=".75"/><path d="M385 340L200 420" stroke-opacity=".75"/><path d="M170 180L300 80" stroke-opacity=".75" stroke-dasharray="7 8"/></g>
+${slab(310, 78, 50, 16, '#ffd9e2', '#e58aa2', '#f3adbf')}${lay(310, 78, '<path d="M-14-14h28v28h-28zM-6-6h12v12H-6z" fill="#a3223a" fill-rule="evenodd"/>')}
+${slab(160, 190, 112, 30, '#fff', '#b9b2ff', '#d8d4ff')}
+${lay(160, 190, '<g fill="#5a48f5"><rect x="-46" y="-46" width="26" height="92" rx="5"/><rect x="-12" y="-46" width="26" height="92" rx="5" opacity=".6"/><rect x="22" y="-46" width="26" height="92" rx="5" opacity=".3"/></g>')}
+${slab(500, 160, 54, 16, '#c9f5e4', '#55b494', '#83d3b7')}${lay(500, 160, '<path d="M-18-18h36v9h-36zM-18-4h36v9h-36zM-18 10h36v9h-36z" fill="#0b6b4f"/>')}
+${slab(400, 330, 128, 34, '#12161f', '#2f3750', '#465070')}
+${lay(400, 330, '<g stroke="#fff" stroke-width="5" fill="none"><path d="M-46 0H0M0 0L42-34M0 0L42 34"/></g><g fill="#ffd34d"><rect x="-64" y="-15" width="32" height="30" rx="6"/><rect x="-14" y="-15" width="30" height="30" rx="6"/><rect x="32" y="-50" width="30" height="30" rx="6"/><rect x="32" y="20" width="30" height="30" rx="6"/></g>')}
+${slab(190, 414, 54, 16, '#c9f5e4', '#55b494', '#83d3b7')}${lay(190, 414, '<path d="M-18-18h36v9h-36zM-18-4h36v9h-36zM-18 10h36v9h-36z" fill="#0b6b4f"/>')}
+${tag(160, 300, 'Airbyte')}${tag(400, 458, 'Your orchestrator')}${tag(310, 146, 'Stays for now')}${tag(500, 230, 'Users')}${tag(190, 482, 'Page views')}</svg>`;
+
+// Compare the options
+const S = [['Page views', 'App database', 1], ['Users', 'App database', 1], ['Sessions', 'App database', 1],
+  ['Contacts', 'HubSpot', 0], ['Companies', 'HubSpot', 0]];
+let moved = new Set([1]), view = 2;
+function draw() {
+  $('streams').innerHTML = S.map(([n, d, can], i) => {
+    const m = view === 1 || (view === 2 && moved.has(i));
+    const act = view !== 2 ? '' : can ? `<button type="button" data-i="${i}" aria-label="${m ? 'Undo' : 'Move'} ${n}">${m ? 'Undo' : 'Move'}</button>` : '<span class="small mute">Can’t move yet</span>';
+    return `<div class="st ${m ? 'moved' : ''}"><div><b>${n}</b><span class="small mute">${d}</span></div><span class="where">${m ? 'Orchestrator' : 'Airbyte'}</span>${act}</div>`;
+  }).join('');
+  const k = moved.size;
+  $('say').innerHTML = [
+    `<h3>Two platforms for every load</h3><p>Airbyte copies the data. Your orchestrator starts it, waits, and runs what comes next. Both have to be monitored, upgraded and paid for, and a failure can sit in either one.</p>`,
+    `<h3>One large project</h3><p>Your team rebuilds and tests each load itself. The two from HubSpot take the most work. The benefit arrives late, and every change carries risk at the same time.</p>`,
+    `<div class="big">${k} of 5</div><p>loads run in the orchestrator.</p><div class="meter"><i style="width:${k * 20}%"></i></div><p>${k === 3 ? 'Everything from the app database has moved. Airbyte now only serves HubSpot, and the orchestrator can start it.' : k ? 'The rest keep syncing as before. Compare the results, then move the next one.' : 'Start with a small load that is easy to compare.'}</p>`][view];
+}
+$('streams').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; moved.has(i) ? moved.delete(i) : moved.add(i); draw(); $('streams').querySelector(`[data-i="${i}"]`).focus(); };
+tabs($('opt'), ['Today', 'Rebuild everything', 'One at a time'], i => { view = i; draw(); }, 2);
+
+// What can move. Follows the product's support table, in plain words.
+const src = { pg: 'Postgres database', my: 'MySQL database', cdc: 'Postgres, copying every change', cdc2: 'Another database, copying every change', db: 'Another database', api: 'A smaller business app', code: 'A large app, such as Salesforce or Shopify', s3: 'Files in Amazon S3', gcs: 'Files in Google Cloud Storage' };
+const dst = { pg: 'Postgres database', wh: 'Snowflake, BigQuery, Redshift or Databricks', s3: 'Files in Amazon S3', gcs: 'Files in Google Cloud Storage' };
+const mode = { fo: 'Replace everything each time', fa: 'Add a full copy each time', ia: 'Add only what is new', id: 'Update records in place' };
+for (const [id, o] of Object.entries({ src, dst, mode })) $(id).innerHTML = Object.entries(o).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+$('mode').value = 'ia';
+const no = w => ['stop', 'Stays on Airbyte', [w, 'It keeps running as it does today.']];
+function judge(s, d, m) {
+  if (s === 'cdc2') return no('Copying every change is only available from Postgres.');
+  if (s === 'code') return no('Large apps with custom connectors can’t be converted.');
+  if (s === 'db') return no('This database isn’t supported yet.');
+  if (s === 'cdc') return d === 'pg' && m === 'id' ? ['warn', 'Can move, with preparation', ['Your database team has to enable it on the source first.', 'A check runs before anything is copied and stops if the source isn’t ready.']] : no('Copying every change only works into Postgres, updating records in place.');
+  if (s === 's3' || s === 'gcs') return m === 'fo' && d !== s && (d === 's3' || d === 'gcs') ? ['ok', 'Can move', ['Files are copied exactly as they are, without changing their format.']] : no('Files can only be copied between Amazon and Google storage, replacing everything each time.');
+  if (s === 'api') return d === 'pg' ? ['warn', 'May move', ['It depends on the app. A check of your Airbyte setup gives the answer.']] : no('Data from apps can only go to Postgres so far.');
+  if (d === 'wh' || d === 'gcs') {
+    if (s === 'my') return no('MySQL data can’t go to this destination yet.');
+    if (m === 'id') return no('Updating records in place isn’t available for this destination yet.');
+    if (d === 'gcs' && m === 'fo') return no('Replacing everything isn’t available for this destination yet.');
+    return ['warn', 'Experimental', ['It has not been tried on a live account. Test it on a copy first.', 'Some very precise numbers may be rounded.']];
+  }
+  if (d === 's3' && m === 'id') return no('Records can’t be updated in place in files.');
+  const files = d === 's3' ? ['File names and folders will differ from Airbyte’s, so anything that reads them needs a check.'] : [];
+  if (m[0] === 'f') return ['ok', 'Can move', [...(d === 'pg' ? ['The destination table has to exist before the first load.'] : files), 'Airbyte’s own tracking columns are not added.']];
+  return ['ok', 'Can move', [s === 'pg' && d === 'pg' ? 'Most loads can continue from where Airbyte stopped. Otherwise the first one is a full load.' : 'The first load is a full one.', ...files]];
+}
+function check() {
+  const o = $('orc').value, [c, t, why] = judge($('src').value, $('dst').value, $('mode').value), other = o !== 'Airflow' && c !== 'stop';
+  $('verdict').innerHTML = other ? `<div><span class="tag warn">Not available for ${o === 'Another one' ? 'other orchestrators' : o} yet</span></div><p>On Airflow the answer is “${t.toLowerCase()}”. <a href="#targets">See what another orchestrator would take</a>.</p>`
+    : `<div><span class="tag ${c}">${t}</span></div><ul class="pl">${why.map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
+for (const i of ['src', 'dst', 'mode', 'orc']) $(i).onchange = check;
+check();
+
+// Business case
+const bar = (n, v, max, u, c) => `<div class="bar"><div><span>${n}</span><b>${u}</b></div><i style="--v:${max ? v / max * 100 : 0}%;${c ? '--c:' + c : ''}"></i></div>`;
+const num = i => { const e = $(i), v = parseFloat(e.value); return Math.min(+e.max, Math.max(+e.min, Number.isFinite(v) ? v : 0)); };
+const usd = x => (x < 0 ? '−$' : '$') + Math.abs(Math.round(x)).toLocaleString('en');
+// Year one = 12 months of savings minus the one-off project cost.
+function money(monthly, once) {
+  const year = monthly * 12 - once, months = monthly > 0 ? once / monthly : Infinity;
+  const pay = once <= 0 ? 'No upfront cost to recover.' : monthly <= 0 ? 'It doesn’t pay for itself with these values.' : `It pays for itself in ${months < 1 ? 'under a month' : `about ${Math.ceil(months)} month${Math.ceil(months) === 1 ? '' : 's'}`}.`;
+  return { year, pay };
+}
+function est() {
+  const n = Math.round(num('n')), k = Math.round(n * num('pc') / 100), rate = num('rate'), self = $('plan').value === 'self';
+  // Cloud bills by volume, so savings follow the loads moved. A server is only switched off when nothing is left on it.
+  const bill = self ? (n && k === n ? num('bill') : 0) : n ? num('bill') * k / n : 0;
+  const people = k ? num('up') * rate : 0, extra = k ? num('extra') : 0, monthly = bill + people - extra;
+  const review = k * num('hr') * rate, once = review + num('fee'), hand = k * num('hh') * rate, { year, pay } = money(monthly, once);
+  const m = Math.max(bill * 12, people * 12, extra * 12, once, 1), grey = 'light-dark(#8d95a5,#6d7687)';
+  $('est').innerHTML = `<div><div class="big">${usd(Math.abs(year))}</div><p><b>${year >= 0 ? 'saved' : 'extra cost'} in the first year</b>, moving ${k} of ${n} loads. ${pay}</p></div>
+  ${bar('Airbyte cost avoided, a year', bill * 12, m, usd(bill * 12))}${bar('Upkeep avoided, a year', people * 12, m, usd(people * 12))}${bar('Added orchestrator cost, a year', extra * 12, m, usd(extra * 12), grey)}${bar('One-off project cost', once, m, usd(once), grey)}
+  <p>After that, <b>${usd(monthly * 12)} a year</b>. Rebuilding the same loads by hand would cost about ${usd(hand)} in team time.</p>
+  <p class="small mute">${self ? (k === n && n ? 'All loads leave, so the server can be switched off.' : 'The server stays on while any load remains on Airbyte, so its cost isn’t counted as saved.') : 'Assumes your Airbyte bill falls in line with the loads moved. Plans come in steps and loads differ in size, so check it against your contract.'}</p>`;
+}
+for (const i of ['plan', 'bill', 'n', 'pc', 'up', 'rate', 'hr', 'extra', 'fee', 'hh']) $(i).oninput = est;
+est();
+
+}</script>
+</body></html>
