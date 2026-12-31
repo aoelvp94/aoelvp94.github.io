@@ -43,7 +43,7 @@ Stock `GenericTransfer`, N=1,000,000 [5]:
 
 `SQLExecuteQueryOperator` with `INSERT...SELECT` landed around 2.6–2.9 s on all three connections, because that work happens inside the database [5]. The client protocol matters when the worker itself moves the data.
 
-`AdbcArrowTransfer` is a small local operator that writes the destination with `adbc_ingest`. `CapabilityGenericTransfer` goes one step further: I added two local protocols, `RecordBatchReadable` and `RecordBatchWritable`, and when both hooks support them the helper streams RecordBatches from source to destination. Otherwise it falls back to `get_records` and `insert_rows` [5]. With Arrow on both ends it took 2.765 s, 11.35× faster than stock `GenericTransfer` on ADBC in that run [5]. After each load I checked `COUNT(*)` and an ordered md5 against the source, and the copies matched [5].
+`AdbcArrowTransfer` is a small local operator that writes the destination with `adbc_ingest`. `CapabilityGenericTransfer` goes one step further: I added two local protocols, `RecordBatchReadable` and `RecordBatchWritable`, and when both hooks support them the helper streams RecordBatches from source to destination. Otherwise it falls back to `get_records` and `insert_rows` [5]. With Arrow on both ends it took 2.765 s, 11.35× faster than stock `GenericTransfer` on ADBC in that run [5]. After each load I checked `COUNT(*)` and an ordered md5 against the source, and the copies matched [5]. Outside Airflow, the same pattern is `fetch_record_batch()` on one ADBC connection passed to `adbc_ingest` on another; Hoyt Emerson's ADBC introduction has a Postgres to DuckDB example [8].
 
 ```chart
 title: Moving 1,000,000 rows between Postgres tables in Airflow
@@ -72,6 +72,8 @@ In [airflow-generic-transfer-contract-demo](https://github.com/aoelvp94/airflow-
 
 The #76363 description already names the follow-up: Arrow read/write protocols in `common.sql` so `GenericTransfer` can move RecordBatches end to end [1]. The capability prototype is my sketch of that. It fits the direction of AIP-132, which moves transfer logic into hooks behind one generic operator, and the contract demo shows that a batch-oriented contract can carry Arrow without special cases.
 
+Another small change I'd like is for `AdbcHook` to accept the name of a driver installed with `dbc`, like `postgresql`; today it expects the name of a Python package such as `adbc_driver_postgresql` [4][9].
+
 For now, the practical lesson I keep from this is to look at what the operator does with the connection. An ADBC connection helps once the code on top of it reads and writes batches.
 
 Next: [From rows to Arrow on the way out: Superset, JupySQL and DBeaver](from-rows-to-arrow-on-the-way-out.md).
@@ -85,3 +87,5 @@ Next: [From rows to Arrow on the way out: Superset, JupySQL and DBeaver](from-ro
 - [5] [aoelvp94/airflow-adbc-vs-odbc-bench README](https://github.com/aoelvp94/airflow-adbc-vs-odbc-bench) — operator matrix and Phase-2 timings measured November 3, 2026, and [BENCHMARK.md](https://github.com/aoelvp94/airflow-adbc-vs-odbc-bench/blob/main/BENCHMARK.md).
 - [6] [aoelvp94/airflow-generic-transfer-contract-demo](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo) — README, "Arrow/ADBC fit check", and [benchmarks/results/BENCH_ADBC.md](https://github.com/aoelvp94/airflow-generic-transfer-contract-demo/blob/main/benchmarks/results/BENCH_ADBC.md), captured November 19, 2026.
 - [7] Matthew Topol, *In-Memory Analytics with Apache Arrow*, 2nd ed., Packt, 2024, ch. 8, pp. 276, 288–289.
+- [8] [ADBC: An Intro to NextGen Database Connections](https://thefulldatastack.substack.com/p/adbc-an-intro-to-nextgen-database) — Hoyt Emerson, The Full Data Stack, January 15, 2026. Made in partnership with Columnar.
+- [9] [dbc documentation](https://docs.columnar.tech/dbc/) — Columnar's command-line tool for installing ADBC drivers.

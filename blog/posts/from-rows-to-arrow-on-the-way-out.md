@@ -44,7 +44,7 @@ On `.PolarsDataFrame()`, the ADBC path was 29–78x faster than the SQLAlchemy p
 
 ## DBeaver: the same idea in Java
 
-DBeaver talks to databases through JDBC, so I built a prototype ADBC data source plugin on the non-JDBC model. Results arrive as Arrow record batches through `adbc-driver-jni`, and `AdbcResultSet` implements DBeaver's `DBCResultSet` [10]. It connects to DuckDB, SQLite, MySQL, MariaDB, Databricks, Redshift, ClickHouse, Trino, Spark and DataFusion, plus custom drivers [10].
+DBeaver talks to databases through JDBC, so I built a prototype ADBC data source plugin on the non-JDBC model. Results arrive as Arrow record batches through `adbc-driver-jni`, and `AdbcResultSet` implements DBeaver's `DBCResultSet` [10]. It connects to DuckDB, SQLite, MySQL, MariaDB, Databricks, Redshift, ClickHouse, Trino, Spark and DataFusion, plus custom drivers [10]. For MySQL, ClickHouse, Trino, Spark and DataFusion, you can also install the driver with `dbc` and leave the driver library field empty, and the plugin finds the installed driver by name [10][15].
 
 The Java side taught me that a lot of the gain depends on how the plugin turns Arrow into Java objects. Converting numeric columns a batch at a time, instead of one cell at a time, brought the DuckDB narrow case level with JDBC [11].
 
@@ -82,3 +82,4 @@ Next: [What the benchmarks actually say, and what's still open upstream](what-th
 - [12] [dbeaver-adbc-demo PR #24: Read all rows from PostgreSQL through COPY](https://github.com/aoelvp94/dbeaver-adbc-demo/pull/24) — open, December 29, 2026.
 - [13] [apache/arrow-adbc#5183: PostgreSQL driver in the macOS wheel is built without optimization](https://github.com/apache/arrow-adbc/issues/5183) — issue, December 25, 2026, and my comment of December 26, 2026.
 - [14] Matthew Topol, *In-Memory Analytics with Apache Arrow*, 2nd ed., Packt, 2024, ch. 8, p. 287.
+- [15] [dbc documentation](https://docs.columnar.tech/dbc/) — Columnar's command-line tool for installing ADBC drivers.
